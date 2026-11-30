@@ -348,3 +348,14 @@
 .price-plan-wrapper .price-flip-back {
   min-height: 480px;
 }
+
+#pricing .price-flip-front {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+}
+
+#pricing .price-flip-front > .price-flip-cta {
+  align-self: center;
+}
