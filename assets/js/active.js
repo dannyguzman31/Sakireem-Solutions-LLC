@@ -44,7 +44,7 @@
         .queue(function () {
           $(this).remove();
         });
-    }, 2300);
+    }, 1800);
   });
 
   // :: 2.0 NAVIGATION MENU ACTIVE CODE
