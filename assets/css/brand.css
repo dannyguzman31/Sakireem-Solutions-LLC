@@ -133,30 +133,12 @@ body {
 .site-logo {
   display: flex;
   align-items: center;
-  gap: 14px;
   min-height: 44px;
   text-decoration: none;
 }
 .site-logo img {
   width: auto;
-  height: 42px;
-}
-.site-logo-name {
-  display: grid;
-  gap: 6px;
-  font-family: var(--font-display);
-  line-height: 1;
-}
-.site-logo-name b {
-  color: var(--charcoal);
-  font-size: 1.32rem;
-  font-weight: 500;
-}
-.site-logo-name span {
-  color: var(--orange-deep);
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.5em;
+  height: 36px;
 }
 .site-nav-links,
 .site-nav-actions {
@@ -274,7 +256,7 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .mark-stem {
-    transform-origin: 0 1002px;
+    transform-origin: 0 546px;
     animation: mark-stem 0.6s var(--ease-grow) both;
   }
   .mark-bar {
@@ -350,18 +332,8 @@ body {
   .site-nav-actions {
     gap: 14px;
   }
-  .site-logo {
-    gap: 10px;
-  }
   .site-logo img {
-    height: 36px;
-  }
-  .site-logo-name b {
-    font-size: 1.05rem;
-  }
-  .site-logo-name span {
-    font-size: 0.55rem;
-    letter-spacing: 0.44em;
+    height: clamp(24px, 7.7vw, 34px);
   }
   .brand-hero {
     grid-template-rows: auto 1fr auto;
@@ -893,12 +865,6 @@ dd {
   align-items: center;
   justify-content: space-between;
   gap: 32px 48px;
-}
-.site-logo-light .site-logo-name b {
-  color: var(--offwhite);
-}
-.site-logo-light .site-logo-name span {
-  color: var(--orange-light);
 }
 .footer-tagline {
   margin: 14px 0 0;
