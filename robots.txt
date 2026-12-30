@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.sakireemsolutions.com/sitemap.xml
+Sitemap: https://sakireemsolutions.com/sitemap.xml
