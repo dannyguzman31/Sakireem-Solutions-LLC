@@ -117,20 +117,12 @@
     />
 
     <!-- Apariencia del navegador y dispositivos móviles -->
-    <meta name="theme-color" content="#391a75" />
+    <meta name="theme-color" content="#282a29" />
     <meta name="format-detection" content="telephone=no" />
 
     <!-- Favicon -->
-    <link
-      rel="icon"
-      type="image/png"
-      href="../assets/img/Sakireem/sakireem_logo_black.png"
-    />
-
-    <link
-      rel="apple-touch-icon"
-      href="../assets/img/Sakireem/sakireem_logo_black.png"
-    />
+    <link rel="icon" type="image/svg+xml" href="../assets/img/brand/mark.svg" />
+    <link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png" />
 
     <!-- Datos estructurados de Schema.org -->
     <script type="application/ld+json">
@@ -140,11 +132,12 @@
         "@id": "https://www.sakireemsolutions.com/es/#business",
         "name": "Sakireem Solutions",
         "url": "https://www.sakireemsolutions.com/es/",
-        "logo": "https://www.sakireemsolutions.com/assets/img/Sakireem/logo_black-Photoroom.png",
+        "logo": "https://www.sakireemsolutions.com/assets/img/brand/mark-512.png",
         "image": "https://www.sakireemsolutions.com/assets/img/social-share.jpg",
         "description": "Sakireem Solutions ofrece diseño web profesional, SEO, marketing digital, sitios bilingües y sistemas de reservación para negocios en Arizona y México.",
-        "email": "mailto:guzdeveloper1@gmail.com",
+        "email": "sakireemsolutions@gmail.com",
         "telephone": "+1-424-324-9963",
+        "founder": { "@type": "Person", "name": "Daniel Guzman" },
         "priceRange": "$$",
         "areaServed": [
           {
@@ -161,1668 +154,496 @@
           "Optimización para motores de búsqueda",
           "Marketing digital",
           "Desarrollo de sitios web bilingües",
-          "Integración de sistemas de reservación"
+          "Integración de sistemas de reservación",
+          "Automatización de negocios",
+          "Asistentes de chat con IA"
         ]
       }
     </script>
 
-    <!-- Archivos CSS -->
-    <link rel="stylesheet" href="../assets/css/style.css" />
-    <link rel="stylesheet" href="../assets/css/responsive.css" />
-    <link rel="stylesheet" href="../assets/css/how-it-works.css" />
-    <link rel="stylesheet" href="../assets/css/pricing-flip.css" />
-    <link rel="stylesheet" href="../assets/css/contact-faq.css" />
-
-    <!-- Font Awesome -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    />
-    <link rel="stylesheet" href="../assets/css/sonoran.css" />
+    <link rel="preload" href="../assets/fonts/archivo-expanded.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/css/brand.css" />
   </head>
-
-  <body class="sonoran homepage-3">
-    <!--====== Preloader Area Start ======-->
-    <div id="preloader">
-      <!-- Digimax Preloader -->
-      <div id="digimax-preloader" class="digimax-preloader">
-        <!-- Preloader Animation -->
-        <div class="preloader-animation">
-          <!-- Spinner -->
-          <div class="spinner"></div>
-          <!-- Loader -->
-          <div class="loader">
-            <span data-text-preloader="S" class="animated-letters">S</span>
-            <span data-text-preloader="A" class="animated-letters">A</span>
-            <span data-text-preloader="K" class="animated-letters">K</span>
-            <span data-text-preloader="I" class="animated-letters">I</span>
-            <span data-text-preloader="R" class="animated-letters">R</span>
-            <span data-text-preloader="E" class="animated-letters">E</span>
-            <span data-text-preloader="E" class="animated-letters">E</span>
-            <span data-text-preloader="M" class="animated-letters">M</span>
-          </div>
-          <p class="fw-5 text-center text-uppercase">Solutions</p>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Navegación principal">
+        
+        <a class="site-logo" href="index.html" aria-label="Sakireem Solutions, inicio">
+          <img src="../assets/img/brand/mark.svg" alt="" width="35" height="42" />
+          <span class="site-logo-name" aria-hidden="true"
+            ><b>SAKIREEM</b><span>SOLUTIONS</span></span
+          >
+        </a>
+        <div class="site-nav-links" id="primary-navigation">
+          <a class="site-nav-link" href="#services">Servicios</a>
+          <a class="site-nav-link" href="#pricing">Precios</a>
+          <a class="site-nav-link" href="portafolio.html">Portafolio</a>
+          <a class="site-nav-link" href="#faq">Preguntas</a>
+          <a class="site-button site-button-primary site-nav-contact" href="#contact"
+            >Contáctanos</a
+          >
         </div>
-        <!-- Loader Animation -->
-        <div class="loader-animation">
-          <div class="row h-100">
-            <!-- Single Loader -->
-            <div class="col-3 single-loader p-0">
-              <div class="loader-bg"></div>
-            </div>
-            <!-- Single Loader -->
-            <div class="col-3 single-loader p-0">
-              <div class="loader-bg"></div>
-            </div>
-            <!-- Single Loader -->
-            <div class="col-3 single-loader p-0">
-              <div class="loader-bg"></div>
-            </div>
-            <!-- Single Loader -->
-            <div class="col-3 single-loader p-0">
-              <div class="loader-bg"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!--====== Preloader Area End ======-->
-
-    <!--====== Scroll To Top Area Start ======-->
-    <div id="scrollUp" title="Scroll To Top">
-      <i class="fas fa-arrow-up"></i>
-    </div>
-    <!--====== Scroll To Top Area End ======-->
-
-    <div class="main overflow-hidden">
-      <!-- ***** Header Start ***** -->
-      <header id="header" class="sonoran-header">
-        <nav class="container sonoran-nav" aria-label="Navegación principal">
-          <a class="sonoran-brand" href="index.html"
-            ><img
-              src="../assets/img/Sakireem/sakireem_logo_black.png"
-              alt="Sakireem Solutions"
-              width="152"
-              height="76"
-          /></a>
-          <div class="sonoran-nav-links" id="primary-navigation">
-            <a href="#services">Servicios</a>
-            <a href="#pricing">Precios</a>
-            <a href="portafolio.html">Portafolio</a>
-            <a href="#faq">FAQ</a>
-            <a class="sonoran-mobile-contact" href="#contact">Contáctanos</a>
-          </div>
-          <div class="sonoran-nav-actions">
-            <a
-              href="../index.html"
-              lang="en"
-              hreflang="en"
-              class="sonoran-language-link"
-              >English</a
-            >
-            <a class="sonoran-button sonoran-desktop-contact" href="#contact"
-              >Contáctanos <span aria-hidden="true" class="sonoran-arrow"></span
-            ></a>
-            <button
-              class="sonoran-toggle"
-              type="button"
-              aria-label="Abrir menú"
-              aria-expanded="false"
-              aria-controls="primary-navigation"
-            >
-              <span aria-hidden="true" class="fas fa-bars"></span>
-            </button>
-          </div>
-        </nav>
-      </header>
-      <!-- ***** Header End ***** -->
-
-      <!-- ***** Welcome Area Start ***** -->
-      <section class="sonoran-hero" id="home" aria-labelledby="home-title">
-        <div class="container sonoran-hero-grid">
-          <div>
-            <p class="sonoran-kicker">
-              <i class="fas fa-map-marker-alt" aria-hidden="true"></i> Con sede
-              en Arizona
-            </p>
-            <h1 id="home-title">
-              Impulsamos el crecimiento digital de<br /><em>Tu Negocio.</em>
-            </h1>
-            <p class="sonoran-intro">
-              Sakireem Solutions ofrece diseño web moderno, sistemas de
-              programación de citas en línea y estrategias de SEO diseñadas para
-              negocios locales que buscan fortalecer su presencia en internet,
-              atraer más clientes y optimizar la gestión de sus citas.
-            </p>
-            <!-- <div class="sonoran-price">
-              <div class="sonoran-price-value">
-                Desde <strong>$950</strong> Pago único por diseño web
-              </div>
-            </div> -->
-            <div class="sonoran-hero-actions">
-              <a class="sonoran-button" href="#contact"
-                >Solicita una cotización
-                <span aria-hidden="true" class="sonoran-arrow"></span
-              ></a>
-              <a class="sonoran-button sonoran-button-alt" href="#pricing"
-                >Ver precios</a
-              >
-            </div>
-          </div>
-          <!-- <div class="sonoran-hero-work">
-            <div class="sonoran-browser">
-              <button
-                type="button"
-                class="sonoran-browser-bar"
-                data-site-preview="https://mydental-co.com/"
-                data-preview-title="Vista previa interactiva de Dental-CO"
-                aria-controls="dental-preview"
-              >
-                <span aria-hidden="true"></span> Explorar sitio · Desplázate
-              </button>
-              <div class="sonoran-browser-viewport" id="dental-preview">
-                <img
-                  src="../assets/img/portfolio/dental-co-hero.png"
-                  alt="Sección del sitio web sobre por qué elegir Dental-CO"
-                  width="1903"
-                  height="835"
-                  fetchpriority="high"
-                />
-              </div>
-            </div> -->
-            <!-- <a href="portafolio.html#dental-co" class="sonoran-project-caption">
-              <span>Portafolio</span><strong>mydental-co.com</strong
-              ><b aria-hidden="true" class="sonoran-arrow"></b>
-            </a> -->
-          </div>
-        </div>
-      </section>
-      <section class="sonoran-work" aria-labelledby="work-title">
-        <div class="container">
-          <div class="sonoran-work-heading">
-            <div>
-              <p class="sonoran-kicker">Portafolio</p>
-              <h2 id="work-title">Sitios que hemos creado</h2>
-            </div>
-            <a class="sonoran-text-link" href="portafolio.html"
-              >Ver todo el portafolio
-              <span aria-hidden="true" class="sonoran-arrow"></span
-            ></a>
-          </div>
-          <div class="sonoran-work-grid">
-            <a class="sonoran-work-card" href="portafolio.html#dental-co">
-              <img
-                src="../assets/img/portfolio/dental-co-home.png"
-                alt=""
-                loading="lazy"
-              />
-              <div>
-                <p>Clínica dental · Sitio bilingüe</p>
-                <h3>Dental-CO</h3>
-                <span aria-hidden="true" class="sonoran-arrow"></span>
-              </div> </a
-            ><a class="sonoran-work-card" href="portafolio.html#casa-del-telar">
-              <img
-                src="../assets/img/portfolio/casa-del-telar-home.png"
-                alt=""
-                loading="lazy"
-              />
-              <div>
-                <p>Textiles artesanales · Vista previa</p>
-                <h3>Casa del Telar</h3>
-                <span aria-hidden="true" class="sonoran-arrow"></span>
-              </div> </a
-            ><a class="sonoran-work-card" href="portafolio.html#air-zona">
-              <img
-                src="../assets/img/portfolio/air-zona-home.png"
-                alt=""
-                loading="lazy"
-              />
-              <div>
-                <p>Aire acondicionado · Sitio bilingüe</p>
-                <h3>HVAC Arizona Valley</h3>
-                <span aria-hidden="true" class="sonoran-arrow"></span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </section>
-      <!-- ***** Welcome Area End ***** -->
-
-      <!-- ***** Promo Area Start ***** -->
-
-      <!-- ***** Promo Area End ***** -->
-
-      <!-- ***** Content Area Start ***** -->
-      <section id="about" class="section content-area bg-grey ptb_100">
-        <div class="container">
-          <div class="row justify-content-between">
-            <div class="col-12 col-lg-6">
-              <!-- Content Inner -->
-              <div class="content-inner">
-                <!-- Section Heading -->
-                <div class="section-heading mb-3">
-                  <h2>Más que un Sitio Web</h2>
-                  <p class="d-none d-sm-block mt-4">
-                    Sakireem Solutions nació de una pasión por la tecnología, la
-                    resolución de problemas y el crecimiento de los negocios en
-                    el mundo digital. Con experiencia en ingeniería de sistemas
-                    y soluciones tecnológicas, desarrollamos sitios web
-                    modernos, sistemas inteligentes de automatización y
-                    experiencias digitales que ayudan a las empresas a destacar
-                    y operar de manera más eficiente.
-                  </p>
-                  <p class="d-block d-sm-none mt-4">
-                    Sakireem Solutions nació de una pasión por la tecnología, la
-                    resolución de problemas y el crecimiento de los negocios en
-                    el mundo digital. Con experiencia en ingeniería de sistemas
-                    y soluciones tecnológicas, desarrollamos sitios web
-                    modernos, sistemas inteligentes de automatización y
-                    experiencias digitales que ayudan a las empresas a destacar
-                    y operar de manera más eficiente.
-                  </p>
-                </div>
-                <!-- Content List -->
-                <ul class="content-list text-left">
-                  <!-- Single Content List -->
-                  <li class="single-content-list media py-2">
-                    <div class="content-icon pr-4">
-                      <span class="color-1"
-                        ><i class="fas fa-angle-double-right"></i
-                      ></span>
-                    </div>
-                    <div class="content-text media-body">
-                      <span
-                        ><b>Experiencia Técnica</b><br />Nuestra sólida
-                        experiencia en ingeniería de sistemas y tecnología nos
-                        permite desarrollar soluciones digitales modernas,
-                        confiables y escalables para empresas de cualquier
-                        tamaño.</span
-                      >
-                    </div>
-                  </li>
-                  <!-- Single Content List -->
-                  <li class="single-content-list media py-2">
-                    <div class="content-icon pr-4">
-                      <span class="color-1"
-                        ><i class="fas fa-angle-double-right"></i
-                      ></span>
-                    </div>
-                    <div class="content-text media-body">
-                      <span
-                        ><b>Enfoque Personalizado</b><br />Trabajamos de cerca
-                        con cada cliente para comprender sus objetivos, conocer
-                        su negocio y crear soluciones adaptadas a sus
-                        necesidades.</span
-                      >
-                    </div>
-                  </li>
-                  <!-- Single Content List -->
-                  <li class="single-content-list media py-2">
-                    <div class="content-icon pr-4">
-                      <span class="color-1"
-                        ><i class="fas fa-angle-double-right"></i
-                      ></span>
-                    </div>
-                    <div class="content-text media-body">
-                      <span
-                        ><b>Enfoque en el Crecimiento a Largo Plazo</b
-                        ><br />Nuestro objetivo va más allá de crear un sitio
-                        web. Queremos ayudar a tu empresa a fortalecer su
-                        presencia digital, atraer más clientes y seguir
-                        creciendo con el paso del tiempo.</span
-                      >
-                    </div>
-                  </li>
-                </ul>
-                <a href="#services" class="btn btn-bordered mt-4 scroll"
-                  >Conoce Más</a
-                >
-              </div>
-            </div>
-            <div class="col-12 col-lg-6">
-              <!-- Service Thumb -->
-              <div class="service-thumb mx-auto pt-4 pt-lg-0">
-                <img
-                  src="../assets/img/Sakireem/sakireem_logo_black.png"
-                  alt=""
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- ***** Content Area End ***** -->
-
-      <!-- ***** Service Area End ***** -->
-      <section id="services" class="section service-area ptb_100">
-        <div class="container">
-          <div class="row justify-content-center">
-            <div class="col-12 col-md-10 col-lg-10">
-              <!-- Section Heading -->
-              <div class="section-heading text-center">
-                <h2>Soluciones Digitales para Hacer Crecer tu Negocio</h2>
-                <p class="d-none d-sm-block mt-4">
-                  Desde sitios web profesionales hasta sistemas de citas en
-                  línea y estrategias de SEO local, ayudamos a las empresas a
-                  fortalecer su presencia digital y ofrecer una mejor
-                  experiencia a sus clientes. Nuestras soluciones están
-                  diseñadas para destacar tu negocio en internet, atraer más
-                  clientes potenciales y facilitar la conexión con quienes
-                  buscan tus servicios. Ya sea que estés comenzando un nuevo
-                  negocio o quieras llevar el actual al siguiente nivel, te
-                  proporcionamos las herramientas y estrategias para impulsar un
-                  crecimiento sostenible.
-                </p>
-                <p class="d-block d-sm-none mt-4">
-                  Desde sitios web profesionales hasta sistemas de citas en
-                  línea y estrategias de SEO local, ayudamos a las empresas a
-                  fortalecer su presencia digital y ofrecer una mejor
-                  experiencia a sus clientes. Nuestras soluciones están
-                  diseñadas para destacar tu negocio en internet, atraer más
-                  clientes potenciales y facilitar la conexión con quienes
-                  buscan tus servicios. Ya sea que estés comenzando un nuevo
-                  negocio o quieras llevar el actual al siguiente nivel, te
-                  proporcionamos las herramientas y estrategias para impulsar un
-                  crecimiento sostenible.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-12 col-md-6 col-lg-4">
-              <!-- Single Service -->
-              <div class="single-service text-center py-4 px-2">
-                <!-- <span class="flaticon-rocket-launch color-1 icon-bg-1"></span> -->
-                <span class="flaticon-monitoring color-2 icon-bg-2"></span>
-                <h3 class="my-3">Diseño Web</h3>
-                <p>
-                  Creamos sitios web modernos y responsivos que fortalecen tu
-                  marca, generan confianza y convierten visitantes en clientes.
-                </p>
-                <!-- <a class="service-btn mt-3" href="#">Learn More</a> -->
-              </div>
-            </div>
-            <div class="col-12 col-md-6 col-lg-4">
-              <!-- Single Service -->
-              <div class="single-service text-center py-4 px-2">
-                <span class="flaticon-affiliate color-6 icon-bg-6"></span>
-
-                <h3 class="my-3">Sistema de Citas en Línea</h3>
-                <p>
-                  Permite que tus clientes reserven citas las 24 horas del día
-                  mediante un sistema integrado directamente en tu sitio web.
-                </p>
-                <!-- <a class="service-btn mt-3" href="#">Learn More</a> -->
-              </div>
-            </div>
-            <div class="col-12 col-md-6 col-lg-4">
-              <!-- Single Service -->
-              <div class="single-service text-center py-4 px-2">
-                <span class="flaticon-web color-3 icon-bg-3"></span>
-                <h3 class="my-3">SEO Local</h3>
-                <p>
-                  Mejora tu posicionamiento en Google y ayuda a que más clientes
-                  encuentren tu negocio justo cuando necesitan tus servicios.
-                </p>
-                <!-- <a class="service-btn mt-3" href="#">Learn More</a> -->
-              </div>
-            </div>
-            <div class="col-12 col-md-6 col-lg-4">
-              <!-- Single Service -->
-              <div class="single-service text-center py-4 px-2">
-                <span class="flaticon-smartphone color-4 icon-bg-4"></span>
-                <h3 class="my-3">Mantenimiento Web</h3>
-                <p>
-                  Mantén tu sitio web seguro, actualizado y funcionando sin
-                  problemas con nuestro servicio continuo de mantenimiento y
-                  soporte.
-                </p>
-                <!-- <a class="service-btn mt-3" href="#">Learn More</a> -->
-              </div>
-            </div>
-            <div class="col-12 col-md-6 col-lg-4">
-              <!-- Single Service -->
-              <div class="single-service text-center py-4 px-2">
-                <span class="flaticon-email color-5 icon-bg-5"></span>
-                <h3 class="my-3">Perfil de Google Business</h3>
-                <p>
-                  Optimizamos tu Perfil de Google Business para aumentar tu
-                  visibilidad local, generar más reseñas y recibir más llamadas
-                  de clientes.
-                </p>
-                <!-- <a class="service-btn mt-3" href="#">Learn More</a> -->
-              </div>
-            </div>
-            <div class="col-12 col-md-6 col-lg-4">
-              <!-- Single Service -->
-              <div class="single-service text-center py-4 px-2">
-                <span class="flaticon-rocket-launch color-1 icon-bg-1"></span>
-                <h3 class="my-3">Redes Sociales</h3>
-                <p>
-                  Llega a más clientes en Facebook e Instagram con publicaciones
-                  semanales, anuncios dirigidos y respuestas automáticas.
-                </p>
-                <!-- <a class="service-btn mt-3" href="#">Learn More</a> -->
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- ***** Service Area End ***** -->
-
-      <!-- ***** Cómo Funciona Area Start ***** -->
-      <section class="section how-it-works-area ptb_100" id="how-it-works">
-        <div class="container">
-          <div class="row justify-content-center">
-            <div class="col-12 col-md-10 col-lg-8">
-              <div class="section-heading text-center how-it-works-heading">
-                <span class="how-process-label">Nuestro Proceso</span>
-                <h2>Cómo Funciona</h2>
-                <span aria-hidden="true" class="how-heading-line"></span>
-              </div>
-            </div>
-          </div>
-          <div class="how-process-wrap">
-            <svg
-              aria-hidden="true"
-              class="how-process-path"
-              preserveaspectratio="none"
-              viewbox="0 0 1200 230"
-            >
-              <path
-                d="M20,155 C180,35 290,55 410,130 S650,205 770,105 S1010,30 1180,120"
-              ></path>
+        <div class="site-nav-actions">
+          <a class="site-nav-link language-link" href="../index.html" lang="en" hreflang="en"
+            >English</a
+          >
+          <a class="site-button site-button-primary" href="#contact">Contáctanos</a>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-label="Menú"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+          >
+            <svg width="22" height="16" viewBox="0 0 22 16" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M0 1h22M0 8h22M0 15h22" />
             </svg>
-            <div class="how-process-step step-1">
-              <div class="how-visual">
-                <span class="how-step-badge">01</span>
-                <div class="how-icon-orbit">
-                  <i class="fas fa-comments"></i>
-                </div>
-              </div>
-              <div class="how-step-copy">
-                <h3>Cuéntanos Sobre tu Negocio</h3>
-                <p>
-                  Comparte tus objetivos, servicios, marca y lo que quieres
-                  lograr con tu presencia en línea.
-                </p>
-              </div>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="brand-hero" id="home" aria-labelledby="home-title">
+        <div class="brand-hero-copy">
+          <h1 class="brand-hero-title" id="home-title">
+            <span>Tú enfócate en tu negocio.</span>
+            <span>Nosotros te ayudamos a crecer.</span>
+          </h1>
+          <p class="brand-hero-text">
+            Soluciones digitales prácticas que ayudan a los pequeños negocios a atraer clientes, simplificar su operación y ahorrar tiempo.
+          </p>
+          <ul class="brand-hero-list">
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#icon-web" /></svg>
+              Construye tu presencia en línea
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#icon-growth" /></svg>
+              Llega a más clientes
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#icon-flow" /></svg>
+              Automatiza tareas repetitivas
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#icon-ai" /></svg>
+              Crece con soluciones de IA
+            </li>
+          </ul>
+          <a class="site-button site-button-primary" href="#contact"
+            >Hagamos crecer tu negocio juntos</a
+          >
+        </div>
+        
+        <svg class="brand-hero-mark" viewBox="0 0 830 1002" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <path class="mark-stem" d="M265 210.6 390 310V1002H265Z" />
+          <path class="mark-stem" d="M565 210.6 440 310V1002H565Z" />
+          <path class="mark-bar" style="--joint: 300px 960px; --delay: 0.2s" d="M0 650 265 860H300V1002H265L0 790Z" />
+          <path class="mark-bar" style="--joint: 530px 960px; --delay: 0.2s" d="M830 650 565 860H530V1002H565L830 790Z" />
+          <path class="mark-bar" style="--joint: 300px 620px; --delay: 0.38s" d="M0 315 265 527H300V668H265L0 458Z" />
+          <path class="mark-bar" style="--joint: 530px 620px; --delay: 0.38s" d="M830 315 565 527H530V668H565L830 458Z" />
+          <path class="mark-bar" style="--joint: 300px 300px; --delay: 0.56s" d="M0 0 300 238.5V352H265L0 140Z" />
+          <path class="mark-bar" style="--joint: 530px 300px; --delay: 0.56s" d="M830 0 530 238.5V352H565L830 140Z" />
+        </svg>
+        <ul class="services-line">
+          <li>Diseño Web</li>
+          <li>Marketing</li>
+          <li>Automatización</li>
+          <li>IA</li>
+        </ul>
+      </section>
+
+      <section class="band" id="services" aria-labelledby="services-title">
+        <div class="section-intro">
+          <h2 id="services-title">Lo que podemos hacer por tu negocio</h2>
+          <p>
+            Empieza con un servicio o combina varios. Te ayudamos a elegir lo que más le conviene a tu negocio hoy.
+          </p>
+        </div>
+
+        <div class="service-group">
+          <h3><svg class="icon" aria-hidden="true"><use href="#icon-web" /></svg>Diseño Web</h3>
+          <dl>
+            <div>
+              <dt>Diseño de sitios web</dt>
+              <dd>Sitios modernos que se ven bien en cualquier celular y convierten visitantes en clientes.</dd>
             </div>
-            <div class="how-process-step step-2">
-              <div class="how-visual">
-                <span class="how-step-badge">02</span>
-                <div class="how-icon-orbit"><i class="fas fa-palette"></i></div>
-              </div>
-              <div class="how-step-copy">
-                <h3>Diseñamos tu Sitio Web</h3>
-                <p>
-                  Diseñamos y desarrollamos un sitio web moderno y responsivo
-                  adaptado a tu negocio y a tus clientes.
-                </p>
-              </div>
+            <div>
+              <dt>Sitios web bilingües</dt>
+              <dd>Páginas dedicadas en inglés y español, no una traducción automática.</dd>
             </div>
-            <div class="how-process-step step-3">
-              <div class="how-visual">
-                <span class="how-step-badge">03</span>
-                <div class="how-icon-orbit">
-                  <i class="fas fa-check-circle"></i>
-                </div>
-              </div>
-              <div class="how-step-copy">
-                <h3>Revisa y Aprueba</h3>
-                <p>
-                  Revisa tu sitio web, comparte tus comentarios y solicita
-                  ajustes antes de publicarlo.
-                </p>
-              </div>
+            <div>
+              <dt>Mantenimiento web</dt>
+              <dd>Mantenemos tu sitio web seguro, actualizado y funcionando sin problemas.</dd>
             </div>
-            <div class="how-process-step step-4">
-              <div class="how-visual">
-                <span class="how-step-badge">04</span>
-                <div class="how-icon-orbit"><i class="fas fa-rocket"></i></div>
-              </div>
-              <div class="how-step-copy">
-                <h3>Publicamos tu Sitio</h3>
-                <p>
-                  Una vez que apruebes la versión final, publicamos tu sitio y
-                  dejamos tu negocio listo para crecer en línea.
-                </p>
-              </div>
+          </dl>
+        </div>
+
+        <div class="service-group">
+          <h3><svg class="icon" aria-hidden="true"><use href="#icon-growth" /></svg>Marketing</h3>
+          <dl>
+            <div>
+              <dt>SEO local</dt>
+              <dd>Ayuda a que los clientes de tu zona te encuentren en Google cuando necesitan tus servicios.</dd>
             </div>
+            <div>
+              <dt>Perfil de Empresa en Google</dt>
+              <dd>Mejora tu visibilidad local, genera reseñas y recibe más llamadas.</dd>
+            </div>
+            <div>
+              <dt>Redes sociales</dt>
+              <dd>Publicaciones semanales, anuncios dirigidos y respuestas automáticas en Facebook e Instagram.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="service-group">
+          <h3><svg class="icon" aria-hidden="true"><use href="#icon-flow" /></svg>Automatización</h3>
+          <dl>
+            <div>
+              <dt>Citas en línea</dt>
+              <dd>Tus clientes reservan sus propias citas en tu sitio web, a cualquier hora.</dd>
+            </div>
+            <div>
+              <dt>Recordatorios de citas</dt>
+              <dd>Recordatorios automáticos por correo electrónico. Los recordatorios por mensaje de texto tienen un costo adicional.</dd>
+            </div>
+            <div>
+              <dt>Correos de seguimiento</dt>
+              <dd>Mantén el contacto después de cada visita sin tener que acordarte de escribir.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="service-group">
+          <h3><svg class="icon" aria-hidden="true"><use href="#icon-ai" /></svg>IA</h3>
+          <dl>
+            <div>
+              <dt>Asistente de chat con IA</dt>
+              <dd>
+                Un chat en tu sitio web que responde las preguntas de tus visitantes, incluso cuando estás ocupado. <a href="#contact">Pregúntanos el precio</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="band band-sand" id="how-it-works" aria-labelledby="how-title">
+        <div class="section-intro">
+          <h2 id="how-title">Cómo funciona</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Cuéntanos sobre tu negocio</h3>
+            <p>Comparte tus objetivos, servicios, marca y lo que quieres lograr con tu presencia en línea.</p>
+          </li>
+          <li>
+            <h3>Diseñamos tu sitio web</h3>
+            <p>Diseñamos y desarrollamos un sitio web moderno y adaptable, hecho para tu negocio y tus clientes.</p>
+          </li>
+          <li>
+            <h3>Revisa y aprueba</h3>
+            <p>Revisa tu sitio web, comparte tus comentarios y solicita ajustes antes de publicarlo.</p>
+          </li>
+          <li>
+            <h3>Publicamos tu sitio</h3>
+            <p>Cuando apruebes la versión final, publicamos tu sitio y dejamos tu negocio listo para crecer en línea.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="band" id="pricing" aria-labelledby="pricing-title">
+        <div class="section-intro">
+          <h2 id="pricing-title">Planes diseñados para crecer</h2>
+          <p>Precios iniciales claros, para que sepas qué esperar antes de hablar con nosotros.</p>
+        </div>
+
+        <h3 class="plans-title">Sitios web <span>Pago único</span></h3>
+        <div class="plans plans-three">
+          <article class="plan">
+            <h4>Básico</h4>
+            <p class="plan-note">Inicial</p>
+            <p class="plan-price"><span>Desde</span> $950</p>
+            <ul>
+              <li>Adaptable a dispositivos móviles</li>
+              <li>Formulario de contacto básico</li>
+              <li>Notificaciones por correo electrónico</li>
+              <li>Configuración básica de SEO</li>
+              <li>Integración con Google Maps</li>
+              <li>Certificado SSL</li>
+            </ul>
+            <a class="site-button site-button-outline price-cta" data-plan="Sitio Web Básico — $950" href="#contact">Elegir Básico</a>
+          </article>
+          <article class="plan plan-featured">
+            <h4>Completo</h4>
+            <p class="plan-note">Recomendado</p>
+            <p class="plan-price"><span>Desde</span> $1,950</p>
+            <ul>
+              <li>Todo lo incluido en el plan Básico</li>
+              <li>Sistema automatizado de citas</li>
+              <li>Hasta 5 calendarios</li>
+              <li>Notificaciones de citas</li>
+              <li>Recordatorios de citas</li>
+              <li>Formularios automatizados de Google</li>
+            </ul>
+            <a class="site-button site-button-primary price-cta" data-plan="Sitio Web Completo — $1950" href="#contact">Elegir Completo</a>
+          </article>
+          <article class="plan">
+            <h4>Bilingüe</h4>
+            <p class="plan-note">Complemento para cualquier plan</p>
+            <p class="plan-price"><span>Desde</span> $399</p>
+            <ul>
+              <li>Páginas en inglés y español</li>
+              <li>Páginas dedicadas en español</li>
+              <li>Traducciones naturales y profesionales</li>
+              <li>Selector de idioma</li>
+              <li>Optimización SEO bilingüe</li>
+            </ul>
+            <a class="site-button site-button-outline price-cta" data-plan="Complemento Bilingüe — $399" href="#contact">Agregar Bilingüe</a>
+          </article>
+        </div>
+
+        <h3 class="plans-title">Crecimiento continuo <span>Pago mensual</span></h3>
+        <div class="plans plans-two">
+          <article class="plan">
+            <h4>SEO</h4>
+            <p class="plan-note">Crecimiento de tu negocio</p>
+            <p class="plan-price"><span>Desde</span> $299 <small>al mes</small></p>
+            <ul>
+              <li>Perfil de Empresa en Google</li>
+              <li>Mantenimiento del sitio web</li>
+              <li>Actualizaciones de seguridad</li>
+              <li>Optimización continua de SEO local</li>
+              <li>Google Analytics</li>
+              <li>Soporte prioritario</li>
+            </ul>
+            <a class="site-button site-button-outline price-cta" data-plan="SEO — $299/mes" href="#contact">Elegir SEO</a>
+          </article>
+          <article class="plan">
+            <h4>SEO+</h4>
+            <p class="plan-note">Crecimiento en redes sociales</p>
+            <p class="plan-price"><span>Desde</span> $699 <small>al mes, publicidad no incluida</small></p>
+            <ul>
+              <li>Administración de Facebook e Instagram</li>
+              <li>Publicaciones semanales</li>
+              <li>Gestión de campañas publicitarias de Meta</li>
+              <li>Respuestas automáticas a clientes</li>
+              <li>Informes mensuales de resultados</li>
+            </ul>
+            <a class="site-button site-button-outline price-cta" data-plan="SEO+ — $699/mes" href="#contact">Elegir SEO+</a>
+          </article>
+        </div>
+        <p class="plans-footnote">
+          Todos los precios son tarifas iniciales y pueden variar según el alcance y los requisitos de cada proyecto. El registro del dominio, el alojamiento web (hosting), los recordatorios por mensaje de texto y las suscripciones a servicios de terceros pueden cobrarse por separado.
+        </p>
+      </section>
+
+      <section class="band band-charcoal" id="review" aria-labelledby="review-title">
+        <div class="section-intro">
+          <h2 id="review-title">Lo que dicen nuestros clientes</h2>
+        </div>
+        <div class="quotes">
+          <figure>
+            <blockquote>
+              Cuando abrí mi clínica dental en México, confié en Sakireem Solutions para desarrollar nuestra presencia digital. Diseñaron un sitio web moderno, fácil de usar y con un sistema intuitivo de citas en línea que ha contribuido directamente al crecimiento de nuestro negocio. ¡Los recomiendo!
+            </blockquote>
+            <figcaption><b>Ricardo Heredia</b> Propietario, Dental-CO</figcaption>
+          </figure>
+          <figure>
+            <blockquote>
+              Sakireem Solutions hizo un trabajo excepcional al crear el sitio web y desarrollar las herramientas de marketing digital para Mario’s Drywall. La plataforma es fácil de navegar para nuestros clientes, sencilla de administrar y nos ha ayudado directamente a conseguir más trabajos. Son profesionales, atentos y realmente eficaces.
+            </blockquote>
+            <figcaption><b>Mario Rodriguez</b> Propietario, Mario’s Drywall</figcaption>
+          </figure>
+          <figure>
+            <blockquote>
+              Sakireem Solutions creó un sitio web excepcional para nuestro negocio de HVAC. Gracias a su trabajo, nuestros clientes pueden programar fácilmente servicios de mantenimiento y comunicarse directamente desde sus teléfonos para solicitar servicios de emergencia. Desde el lanzamiento del sitio web, hemos duplicado las llamadas de clientes y las solicitudes de citas en línea.
+            </blockquote>
+            <figcaption><b>Robert Petters</b> Apex Heating &amp; Cooling</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="band" id="faq" aria-labelledby="faq-title">
+        <div class="split">
+          <div>
+            <h2 id="faq-title">Preguntas frecuentes</h2>
+          </div>
+          <div class="faq-list">
+            <details name="faq" open>
+              <summary>¿Cuánto tiempo toma crear un sitio web?</summary>
+              <p>El tiempo depende del tamaño del proyecto, las funciones que necesites y qué tan rápido recibamos el contenido y tus comentarios. Después de conocer tu negocio, te daremos un plazo más claro antes de comenzar el proyecto.</p>
+            </details>
+            <details name="faq">
+              <summary>¿Pueden crear mi sitio web en inglés y español?</summary>
+              <p>Sí. Nuestro complemento bilingüe incluye páginas dedicadas en inglés y español con un selector de idioma, sin depender de un traductor automático de Google.</p>
+            </details>
+            <details name="faq">
+              <summary>¿Pueden agregar un sistema de citas en línea?</summary>
+              <p>Sí. Nuestro plan Completo puede incluir un sistema automatizado de citas, notificaciones, recordatorios y varios calendarios, según las necesidades de tu negocio.</p>
+            </details>
+            <details name="faq">
+              <summary>¿Ayudan con Google y el SEO local?</summary>
+              <p>Sí. Ofrecemos SEO local y apoyo con tu Perfil de Empresa en Google para mejorar tu visibilidad cuando los clientes de tu zona buscan los servicios que ofreces.</p>
+            </details>
+            <details name="faq">
+              <summary>¿Qué sucede después de publicar mi sitio web?</summary>
+              <p>Puedes elegir mantenimiento continuo y soporte de SEO para recibir actualizaciones, seguridad, mejoras de SEO local y soporte prioritario después del lanzamiento.</p>
+            </details>
+            <details name="faq">
+              <summary>No sé qué paquete necesito. ¿Me pueden ayudar?</summary>
+              <p>Claro. Selecciona “Aún no estoy seguro” en el formulario de contacto y cuéntanos qué quieres lograr. Te recomendaremos la opción que mejor se adapte a tus objetivos, sin obligarte a elegir un paquete.</p>
+            </details>
           </div>
         </div>
       </section>
-      <!-- ***** Cómo Funciona Area End ***** -->
 
-      <!-- ***** Price Plan Area Start ***** -->
-      <section
-        class="section price-plan-area overflow-hidden bg-grey ptb_100"
-        id="pricing"
-      >
-        <div class="container">
-          <div class="row justify-content-center">
-            <div class="col-12 col-md-10 col-lg-7">
-              <!-- Section Heading -->
-              <div class="section-heading text-center">
-                <h2>Planes Diseñados para Crecer</h2>
-              </div>
-            </div>
+      <section class="band band-sand" id="contact" aria-labelledby="contact-title">
+        <div class="contact-card">
+          <div class="contact-details">
+            <h2 id="contact-title">¿Listo para hacer crecer tu negocio en línea?</h2>
+            <p>
+              Cuéntanos sobre tu proyecto y te contactaremos con recomendaciones adaptadas a tu negocio.
+            </p>
+            <p class="contact-founder"><b>Daniel Guzman</b> <span>Fundador</span></p>
+            <ul>
+              <li>
+                <a href="tel:+14243249963"><svg class="icon" aria-hidden="true"><use href="#icon-phone" /></svg>(424) 324-9963</a>
+              </li>
+              <li>
+                <a href="https://wa.me/14243249963"><svg class="icon" aria-hidden="true"><use href="#icon-chat" /></svg>WhatsApp</a>
+              </li>
+              <li>
+                <a href="mailto:sakireemsolutions@gmail.com"><svg class="icon" aria-hidden="true"><use href="#icon-mail" /></svg><span>sakireemsolutions<wbr />@gmail.com</span></a>
+              </li>
+              <li>
+                <span><svg class="icon" aria-hidden="true"><use href="#icon-globe" /></svg>English · Español</span>
+              </li>
+              <li>
+                <span><svg class="icon" aria-hidden="true"><use href="#icon-pin" /></svg>Con sede en Arizona</span>
+              </li>
+            </ul>
           </div>
-          <div class="row justify-content-center">
-            <div class="col-12 col-lg-12">
-              <div class="row price-plan-wrapper five-card-grid">
-                <!-- Básico Plan -->
-                <div class="col-12 col-md-6 col-lg-3">
-                  <div class="price-flip-card price-flip-starter">
-                    <div class="price-flip-inner">
-                      <div
-                        class="single-price-plan color-1 bg-hover hover-top text-center p-5 price-flip-front"
-                      >
-                        <div class="plan-title mb-2 mb-sm-3">
-                          <h3 class="mb-2">Básico</h3>
-                          <span class="badge badge-primary badge-primary mb-2">
-                            Inicial
-                          </span>
-                          <!-- <p>
-                            Sitio web profesional para negocios que necesitan
-                            una sólida presencia en línea.
-                          </p> -->
-                        </div>
-                        <div class="plan-price pb-2 pb-sm-3">
-                          <span class="starting-at">Desde</span>
 
-                          <div class="price-amount">
-                            <span class="color-primary fw-7">$</span>
-                            <span class="h1 fw-7">950</span>
-                          </div>
-                          <span class="payment-type">Pago único</span>
-                        </div>
-                        <div class="plan-description">
-                          <ul class="plan-features">
-                            <li class="py-2">
-                              Adaptable a dispositivos móviles
-                            </li>
-                            <li class="py-2">Formulario de contacto básico</li>
-                            <li class="py-2">
-                              Notificaciones por correo electrónico
-                            </li>
-                            <li class="py-2">Configuración básica de SEO</li>
-                            <li class="py-2">Integración con Google Maps</li>
-                            <li class="py-2">Certificado SSL</li>
-                          </ul>
-                        </div>
-                        <a
-                          class="btn price-flip-cta"
-                          data-plan="Básico Website — $950"
-                          href="#contact"
-                          >Comenzar Ahora</a
-                        >
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- Completo Plan -->
-                <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
-                  <div class="price-flip-card price-flip-full">
-                    <div class="price-flip-inner">
-                      <div
-                        class="single-price-plan color-3 bg-hover hover-top text-center p-5 price-flip-front"
-                      >
-                        <div class="plan-title mb-2 mb-sm-3">
-                          <h3 class="mb-2">Completo</h3>
-                          <span class="badge badge-danger badge-warning mb-2">
-                            ⭐ Recomendado
-                          </span>
-                          <!-- <p>
-                            Sitio web completo con sistema automatizado de citas
-                            para negocios en crecimiento.
-                          </p> -->
-                        </div>
-                        <div class="plan-price pb-2 pb-sm-3">
-                          <span class="starting-at">Desde</span>
+          <form action="https://api.web3forms.com/submit" class="contact-form" id="contact-form" method="POST">
+            <input name="access_key" type="hidden" value="d2b60d08-87a3-4c4a-ab81-ee1c70e3710a" />
+            <input name="subject" type="hidden" value="Nueva Solicitud de Consulta - Sakireem Solutions" />
+            <input name="redirect" type="hidden" value="https://www.sakireemsolutions.com/es/gracias.html" />
+            <input name="botcheck" type="checkbox" hidden />
 
-                          <div class="price-amount">
-                            <span class="color-primary fw-7">$</span>
-                            <span class="h1 fw-7">1950</span>
-                          </div>
-                          <span class="payment-type">Pago único</span>
-                        </div>
-                        <div class="plan-description">
-                          <ul class="plan-features">
-                            <li class="py-2">
-                              Todo lo incluido en el Plan Inicial
-                            </li>
-                            <li class="py-2">
-                              Sistema de reservación de citas
-                            </li>
-                            <li class="py-2">Hasta 5 calendarios</li>
-                            <li class="py-2">Notificaciones de citas</li>
-                            <li class="py-2">Recordatorios de citas</li>
-                            <li class="py-2">Formularios automatizados</li>
-                          </ul>
-                        </div>
-                        <a
-                          class="btn price-flip-cta"
-                          data-plan="Completo Website — $1950"
-                          href="#contact"
-                          >Comenzar Ahora</a
-                        >
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- Bilingüe Add-On -->
-                <div class="col-12 col-md-6 col-lg-3 mt-4 mt-lg-0">
-                  <div class="price-flip-card price-flip-bilingual">
-                    <div class="price-flip-inner">
-                      <div
-                        class="single-price-plan color-5 bg-hover hover-top text-center p-5 price-flip-front"
-                      >
-                        <div class="plan-title mb-2 mb-sm-3">
-                          <h3 class="mb-2">Bilingüe</h3>
-                          <span class="badge badge-warning badge-warning mb-2">
-                            Versión en Español
-                          </span>
-                          <!-- <p>
-                            Agrega páginas profesionales en inglés y español a
-                            tu sitio web.
-                          </p> -->
-                        </div>
-                        <div class="plan-price pb-2 pb-sm-3">
-                          <span class="starting-at">Desde</span>
-
-                          <div class="price-amount">
-                            <span class="color-primary fw-7">$</span>
-                            <span class="h1 fw-7">399</span>
-                          </div>
-                          <span class="payment-type">Pago único</span>
-                        </div>
-                        <div class="plan-description">
-                          <ul class="plan-features">
-                            <li class="py-2">
-                              Complemento disponible para cualquier plan
-                            </li>
-                            <li class="py-2">Páginas en inglés y español</li>
-                            <li class="py-2">
-                              Traducciones naturales y profesionales
-                            </li>
-                            <li class="py-2">Selector de idioma</li>
-                            <li class="py-2">Optimización SEO bilingüe</li>
-                          </ul>
-                        </div>
-                        <a
-                          class="btn price-flip-cta"
-                          data-plan="Bilingüe Add-On — $399"
-                          href="#contact"
-                          >Comenzar Ahora</a
-                        >
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- SEO Plan -->
-                <div class="col-12 col-md-6 col-lg-3 mt-4 mt-lg-0">
-                  <div class="price-flip-card price-flip-seo">
-                    <div class="price-flip-inner">
-                      <div
-                        class="single-price-plan color-4 bg-hover hover-top text-center p-5 price-flip-front"
-                      >
-                        <div class="plan-title mb-2 mb-sm-3">
-                          <h3 class="mb-2">SEO</h3>
-                          <span class="badge badge-success mb-2">
-                            Mensual
-                          </span>
-                          <!-- <p>
-                            Mantenimiento mensual, administración del Perfil de
-                            Negocio de Google y SEO local.
-                          </p> -->
-                        </div>
-                        <div class="plan-price pb-2 pb-sm-3">
-                          <span class="starting-at">Desde</span>
-
-                          <div class="price-amount">
-                            <span class="color-primary fw-7">$</span>
-                            <span class="h1 fw-7">299</span>
-                          </div>
-                          <span class="payment-type">Pago Mensual</span>
-                        </div>
-                        <div class="plan-description">
-                          <ul class="plan-features">
-                            <li class="py-2">Perfil de Negocio de Google</li>
-                            <li class="py-2">Mantenimiento del sitio web</li>
-                            <li class="py-2">Actualizaciones de seguridad</li>
-                            <li class="py-2">
-                              Optimización continua de SEO local
-                            </li>
-                            <li class="py-2">Google Analytics</li>
-                            <li class="py-2">Soporte prioritario</li>
-                          </ul>
-                        </div>
-                        <a
-                          class="btn price-flip-cta"
-                          data-plan="SEO — $299/month"
-                          href="#contact"
-                          >Comenzar Ahora</a
-                        >
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- SEO+ Pricing Card -->
-                <div class="col-12 col-md-6 col-lg-3 mt-4">
-                  <div class="price-flip-card price-flip-seo-plus">
-                    <div class="price-flip-inner">
-                      <!-- Front -->
-                      <div
-                        class="single-price-plan color-1 bg-hover hover-top text-center p-5 price-flip-front"
-                      >
-                        <div class="plan-title mb-2 mb-sm-3">
-                          <h3 class="mb-2">SEO+</h3>
-                          <span class="badge seo-plus-badge mb-2">
-                            Redes Sociales
-                          </span>
-                          <!-- <p>
-                            Gestión de redes sociales, publicidad dirigida y
-                            respuestas automatizadas para clientes.
-                          </p> -->
-                        </div>
-
-                        <div class="plan-price pb-2 pb-sm-3">
-                          <span class="starting-at">Desde</span>
-                          <div class="price-amount">
-                            <span class="color-primary fw-7">$</span>
-                            <span class="h1 fw-7">699</span>
-                          </div>
-                          <span class="payment-type">
-                            Pago mensual · Publicidad no incluida
-                          </span>
-                        </div>
-
-                        <div class="plan-description">
-                          <ul class="plan-features">
-                            <li class="py-2">
-                              Administración de Facebook e Instagram
-                            </li>
-                            <li class="py-2">Publicaciones semanales</li>
-                            <li class="py-2">
-                              Gestión de campañas publicitarias de Meta
-                            </li>
-                            <li class="py-2">
-                              Respuestas automáticas a clientes
-                            </li>
-                            <li class="py-2">
-                              Informes mensuales de resultados
-                            </li>
-                          </ul>
-                        </div>
-                        <a
-                          class="btn price-flip-cta"
-                          href="#contact"
-                          data-plan="SEO+ — $699/month"
-                        >
-                          Comenzar Ahora
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!-- Pricing Disclaimer -->
-              <div class="row justify-content-center">
-                <div class="col-12 col-lg-10">
-                  <p class="pricing-disclaimer">
-                    Todos los precios son tarifas iniciales y pueden variar
-                    según el alcance y los requisitos de cada proyecto. El
-                    registro del dominio, el alojamiento web (hosting) y las
-                    suscripciones a servicios de terceros pueden cobrarse por
-                    separado.
-                  </p>
-                </div>
-              </div>
+            <h3>Solicita una consulta gratuita</h3>
+            <p class="form-hint">Los campos con * son obligatorios.</p>
+            <div class="field">
+              <label for="contact-name">Nombre completo *</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required />
             </div>
-          </div>
+            <div class="field">
+              <label for="contact-business">Nombre del negocio *</label>
+              <input id="contact-business" name="business" type="text" autocomplete="organization" required />
+            </div>
+            <div class="field">
+              <label for="contact-email">Correo electrónico *</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="contact-phone">Número de teléfono</label>
+              <input id="contact-phone" name="phone" type="tel" autocomplete="tel" />
+            </div>
+            <div class="field">
+              <label for="selected-package">Paquete de tu interés *</label>
+              <select id="selected-package" name="selected_package" required>
+                <option disabled selected value="">Selecciona un paquete</option>
+                <option value="Sitio Web Básico — $950">Sitio Web Básico, $950</option>
+                <option value="Sitio Web Completo — $1950">Sitio Web Completo, $1,950</option>
+                <option value="Complemento Bilingüe — $399">Complemento Bilingüe, $399</option>
+                <option value="SEO — $299/mes">SEO, $299 al mes</option>
+                <option value="SEO+ — $699/mes">SEO+, $699 al mes</option>
+                <option value="Aún no estoy seguro">Aún no estoy seguro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="project-timeline">Tiempo ideal</label>
+              <select id="project-timeline" name="timeline">
+                <option value="">Selecciona un plazo</option>
+                <option>Lo antes posible</option>
+                <option>Dentro de 2–4 semanas</option>
+                <option>Dentro de 1–2 meses</option>
+                <option>Más de 2 meses / Planeando con anticipación</option>
+                <option>Aún no estoy seguro</option>
+              </select>
+            </div>
+            <fieldset class="field field-wide">
+              <legend>¿En qué podemos ayudarte?</legend>
+              <div class="checks">
+                <label><input type="checkbox" name="services[]" value="Diseño Web" />Diseño de sitios web</label>
+                <label><input type="checkbox" name="services[]" value="Sitio Web Bilingüe" />Sitio web bilingüe</label>
+                <label><input type="checkbox" name="services[]" value="SEO Local" />SEO local</label>
+                <label><input type="checkbox" name="services[]" value="Perfil de Empresa en Google" />Perfil de Empresa en Google</label>
+                <label><input type="checkbox" name="services[]" value="Citas en Línea" />Citas en línea</label>
+                <label><input type="checkbox" name="services[]" value="Automatización de Negocios" />Automatización de negocios</label>
+                <label><input type="checkbox" name="services[]" value="Asistente de Chat con IA" />Asistente de chat con IA</label>
+              </div>
+            </fieldset>
+            <div class="field field-wide">
+              <label for="contact-message">Cuéntanos sobre tu proyecto *</label>
+              <textarea id="contact-message" name="message" rows="5" aria-describedby="message-hint" required></textarea>
+              <p class="form-hint" id="message-hint">¿A qué se dedica tu negocio y qué te gustaría lograr en línea?</p>
+            </div>
+            <div class="field-wide">
+              <button class="site-button site-button-primary" type="submit">Solicitar mi consulta gratuita</button>
+              <p class="form-hint">Tu información se utilizará únicamente para responder a tu solicitud.</p>
+            </div>
+          </form>
         </div>
       </section>
-      <!-- ***** Price Plan Area End ***** -->
-      <!-- ***** Review Area Start ***** -->
-      <section id="review" class="section review-area bg-overlay ptb_100">
-        <div class="container">
-          <div class="row justify-content-center">
-            <div class="col-12 col-md-10 col-lg-7">
-              <!-- Section Heading -->
-              <div class="section-heading text-center">
-                <h2 class="text-white">Lo Que Dicen Nuestros Clientes</h2>
-                <p class="text-white d-none d-sm-block mt-4">
-                  Comentarios reales de negocios a los que hemos ayudado a
-                  fortalecer su presencia en línea con sitios web modernos,
-                  soluciones digitales inteligentes y atención personalizada.
-                </p>
-                <p class="text-white d-block d-sm-none mt-4">
-                  Comentarios reales de negocios a los que hemos ayudado a
-                  fortalecer su presencia en línea con sitios web modernos,
-                  soluciones digitales inteligentes y atención personalizada.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <!-- Client Reviews -->
-            <div class="client-reviews owl-carousel">
-              <!-- Single Review -->
-              <div class="single-review p-5">
-                <!-- Review Content -->
-                <div class="review-content">
-                  <!-- Review Text -->
-                  <div class="review-text">
-                    <p>
-                      Cuando abrí mi clínica dental en México, confié en
-                      Sakireem Solutions para desarrollar nuestra presencia
-                      digital. Diseñaron un sitio web moderno, fácil de usar y
-                      con un sistema intuitivo de citas en línea que ha
-                      contribuido directamente al crecimiento de nuestro
-                      negocio. Los recomiendo!
-                    </p>
-                  </div>
-                </div>
-                <!-- Reviewer -->
-                <div class="reviewer media mt-3">
-                  <!-- Reviewer Thumb -->
-                  <div class="reviewer-thumb">
-                    <img
-                      class="avatar-lg radius-100"
-                      src="../assets/img/avatar/avatar-1.png"
-                      alt=""
-                    />
-                  </div>
-                  <!-- Reviewer Media -->
-                  <div class="reviewer-meta media-body align-self-center ml-4">
-                    <h5 class="reviewer-name color-primary mb-2">
-                      Ricardo Heredia
-                    </h5>
-                    <h6 class="text-secondary fw-6">Propietario, Dental-CO</h6>
-                  </div>
-                </div>
-              </div>
-              <!-- Single Review -->
-              <div class="single-review p-5">
-                <!-- Review Content -->
-                <div class="review-content">
-                  <!-- Review Text -->
-                  <div class="review-text">
-                    <p>
-                      Sakireem Solutions hizo un trabajo excepcional al crear el
-                      sitio web y desarrollar las herramientas de marketing
-                      digital para Mario's Drywall. La plataforma es fácil de
-                      navegar para nuestros clientes, sencilla de administrar y
-                      nos ha ayudado directamente a conseguir más trabajos. Son
-                      profesionales, atentos y realmente eficaces.
-                    </p>
-                  </div>
-                </div>
-                <!-- Reviewer -->
-                <div class="reviewer media mt-3">
-                  <!-- Reviewer Thumb -->
-                  <div class="reviewer-thumb">
-                    <img
-                      class="avatar-lg radius-100"
-                      src="../assets/img/avatar/avatar-2.png"
-                      alt=""
-                    />
-                  </div>
-                  <!-- Reviewer Media -->
-                  <div class="reviewer-meta media-body align-self-center ml-4">
-                    <h5 class="reviewer-name color-primary mb-2">
-                      Mario Rodriguez
-                    </h5>
-                    <h6 class="text-secondary fw-6">
-                      Propietario, Mario's Drywall
-                    </h6>
-                  </div>
-                </div>
-              </div>
-              <!-- Single Review -->
-              <div class="single-review p-5">
-                <!-- Review Content -->
-                <div class="review-content">
-                  <!-- Review Text -->
-                  <div class="review-text">
-                    <p>
-                      Sakireem Solutions creó un sitio web excepcional para
-                      nuestro negocio de HVAC. Gracias a su trabajo, nuestros
-                      clientes pueden programar fácilmente servicios de
-                      mantenimiento y comunicarse directamente desde sus
-                      teléfonos para solicitar servicios de emergencia. Desde el
-                      lanzamiento del sitio web, hemos duplicado las llamadas de
-                      clientes y las solicitudes de citas en línea.
-                    </p>
-                  </div>
-                </div>
-                <!-- Reviewer -->
-                <div class="reviewer media mt-3">
-                  <!-- Reviewer Thumb -->
-                  <div class="reviewer-thumb">
-                    <img
-                      class="avatar-lg radius-100"
-                      src="../assets/img/avatar/avatar-3.png"
-                      alt=""
-                    />
-                  </div>
-                  <!-- Reviewer Media -->
-                  <div class="reviewer-meta media-body align-self-center ml-4">
-                    <h5 class="reviewer-name color-primary mb-2">
-                      Robert Petters
-                    </h5>
-                    <h6 class="text-secondary fw-6">Apex Heating & Cooling</h6>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- ***** Review Area End ***** -->
+    </main>
 
-      <!-- ***** FAQ Area Start ***** -->
-      <section id="faq" class="section faq-area bg-grey ptb_100">
-        <div class="container">
-          <div class="row justify-content-center">
-            <div class="col-12 col-md-10 col-lg-8">
-              <div class="section-heading text-center faq-heading">
-                <span class="faq-eyebrow">PREGUNTAS COMUNES</span>
-                <h2>Preguntas Frecuentes</h2>
-                <div class="faq-heading-line" aria-hidden="true"></div>
-                <p class="mt-4">
-                  Respuestas rápidas sobre nuestros sitios web, tiempos de
-                  entrega, opciones bilingües, SEO y lo que sucede después del
-                  lanzamiento.
-                </p>
-              </div>
-              <div class="sakireem-faq">
-                <div class="faq-item active">
-                  <button
-                    class="faq-question"
-                    type="button"
-                    aria-expanded="true"
-                  >
-                    <span>¿Cuánto tiempo toma crear un sitio web?</span
-                    ><i class="fas fa-plus"></i>
-                  </button>
-                  <div class="faq-answer">
-                    <div>
-                      <p>
-                        El tiempo depende del tamaño del proyecto, las funciones
-                        que necesites y qué tan rápido recibamos el contenido y
-                        tus comentarios. Después de conocer tu negocio, te
-                        daremos un plazo más claro antes de comenzar el
-                        proyecto.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div class="faq-item">
-                  <button
-                    class="faq-question"
-                    type="button"
-                    aria-expanded="false"
-                  >
-                    <span>¿Pueden crear mi sitio web en inglés y español?</span
-                    ><i class="fas fa-plus"></i>
-                  </button>
-                  <div class="faq-answer">
-                    <div>
-                      <p>
-                        Sí. Nuestro complemento bilingüe incluye páginas
-                        dedicadas en inglés y español con un selector de idioma,
-                        sin depender de un traductor automático de Google.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div class="faq-item">
-                  <button
-                    class="faq-question"
-                    type="button"
-                    aria-expanded="false"
-                  >
-                    <span>¿Pueden agregar un sistema de citas en línea?</span
-                    ><i class="fas fa-plus"></i>
-                  </button>
-                  <div class="faq-answer">
-                    <div>
-                      <p>
-                        Yes. Our Completo Website plan can include an automated
-                        booking system, booking notifications, appointment
-                        reminders, and multiple calendars depending on your
-                        business needs.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div class="faq-item">
-                  <button
-                    class="faq-question"
-                    type="button"
-                    aria-expanded="false"
-                  >
-                    <span>¿Ayudan con Google y el SEO local?</span
-                    ><i class="fas fa-plus"></i>
-                  </button>
-                  <div class="faq-answer">
-                    <div>
-                      <p>
-                        Yes. We offer local SEO and Perfil de Empresa en Google
-                        support to help improve your visibility when nearby
-                        customers search for the services you provide.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div class="faq-item">
-                  <button
-                    class="faq-question"
-                    type="button"
-                    aria-expanded="false"
-                  >
-                    <span>¿Qué sucede después de publicar mi sitio web?</span
-                    ><i class="fas fa-plus"></i>
-                  </button>
-                  <div class="faq-answer">
-                    <div>
-                      <p>
-                        Puedes elegir mantenimiento continuo y soporte de SEO
-                        para recibir actualizaciones, seguridad, mejoras de SEO
-                        local y soporte prioritario después del lanzamiento.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div class="faq-item">
-                  <button
-                    class="faq-question"
-                    type="button"
-                    aria-expanded="false"
-                  >
-                    <span>No sé qué paquete necesito. ¿Me pueden ayudar?</span
-                    ><i class="fas fa-plus"></i>
-                  </button>
-                  <div class="faq-answer">
-                    <div>
-                      <p>
-                        Claro. Selecciona “Aún no estoy seguro” en el formulario
-                        de contacto y cuéntanos qué quieres lograr. Te
-                        recomendaremos la opción que mejor se adapte a tus
-                        objetivos.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          
+          <a class="site-logo site-logo-light" href="index.html" aria-label="Sakireem Solutions, inicio">
+            <img src="../assets/img/brand/mark.svg" alt="" width="35" height="42" />
+            <span class="site-logo-name" aria-hidden="true"><b>SAKIREEM</b><span>SOLUTIONS</span></span>
+          </a>
+          <p class="footer-tagline">Juntos, crecemos.</p>
         </div>
-      </section>
-      <!-- ***** FAQ Area End ***** -->
-
-      <!--====== Contact Area Start ======-->
-      <section class="contact-area ptb_100" id="contact">
-        <div class="container">
-          <div class="row justify-content-between align-items-center">
-            <div class="col-12 col-lg-5">
-              <div class="section-heading text-center mb-3">
-                <h2>¿Listo para Hacer Crecer tu Negocio en Línea?</h2>
-                <p class="mt-4">
-                  Ya sea que estés iniciando un negocio, renovando tu sitio web
-                  o buscando atraer más clientes en línea, estamos aquí para
-                  ayudarte. Cuéntanos sobre tu proyecto y te contactaremos con
-                  recomendaciones adaptadas a tu negocio.
-                </p>
-              </div>
-              <div class="contact-us">
-                <ul>
-                  <li
-                    class="contact-info sonoran-phone-card bg-hover hover-bottom text-center p-5 m-3"
-                  >
-                    <span><i class="fas fa-mobile-alt fa-3x"></i></span
-                    ><a
-                      aria-label="Call Sakireem Solutions at 424 324 9963"
-                      class="d-block my-2"
-                      href="tel:+14243249963"
-                      ><h3>+1 (424) 324-9963</h3></a
-                    >
-                  </li>
-                  <li
-                    class="contact-info sonoran-phone-card bg-hover hover-bottom text-center p-5 m-3"
-                  >
-                    <span><i class="fas fa-mobile-alt fa-3x"></i></span
-                    ><a
-                      aria-label="Call Sakireem Solutions at 208 648 8604"
-                      class="d-block my-2"
-                      href="tel:+12086488604"
-                      ><h3>+1 (208) 648-8604</h3></a
-                    >
-                  </li>
-                </ul>
-              </div>
-            </div>
-            <div class="col-12 col-lg-6 pt-4 pt-lg-0">
-              <div class="contact-box text-center">
-                <form
-                  action="https://api.web3forms.com/submit"
-                  id="contact-form"
-                  method="POST"
-                >
-                  <input
-                    name="access_key"
-                    type="hidden"
-                    value="d2b60d08-87a3-4c4a-ab81-ee1c70e3710a"
-                  />
-                  <input
-                    name="subject"
-                    type="hidden"
-                    value="Nueva Solicitud de Consulta - Sakireem Solutions"
-                  />
-                  <input
-                    type="hidden"
-                    name="redirect"
-                    value="https://www.sakireemsolutions.com/es/gracias.html"
-                  />
-                  <input
-                    class="hidden"
-                    name="botcheck"
-                    style="display: none"
-                    type="checkbox"
-                  />
-                  <div class="contact-form-intro">
-                    <span>CONSULTA GRATUITA PARA TU PROYECTO</span>
-                    <h3>Cuéntanos Sobre tu Proyecto</h3>
-                    <p>
-                      Unos cuantos detalles nos ayudarán a entender lo que
-                      necesitas antes de ponernos en contacto contigo.
-                    </p>
-                  </div>
-                  <div class="row upgraded-contact-form">
-                    <div class="col-12 col-md-6">
-                      <div class="form-group">
-                        <label for="contact-name">Completo Name *</label
-                        ><input
-                          class="form-control"
-                          id="contact-name"
-                          name="name"
-                          placeholder="Tu nombre"
-                          required
-                          type="text"
-                          autocomplete="name"
-                        />
-                      </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                      <div class="form-group">
-                        <label for="contact-business"
-                          >Nombre del Negocio *</label
-                        ><input
-                          class="form-control"
-                          id="contact-business"
-                          name="business"
-                          placeholder="Tu negocio"
-                          required
-                          type="text"
-                          autocomplete="organization"
-                        />
-                      </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                      <div class="form-group">
-                        <label for="contact-email">Correo Electrónico *</label
-                        ><input
-                          class="form-control"
-                          id="contact-email"
-                          name="email"
-                          placeholder="you@example.com"
-                          required
-                          type="email"
-                          autocomplete="email"
-                        />
-                      </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                      <div class="form-group">
-                        <label for="contact-phone">Número de Teléfono</label
-                        ><input
-                          class="form-control"
-                          id="contact-phone"
-                          name="phone"
-                          placeholder="(555) 555-5555"
-                          type="tel"
-                          autocomplete="tel"
-                        />
-                      </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                      <div class="form-group">
-                        <label for="selected-package"
-                          >Paquete de tu Interés *</label
-                        ><select
-                          class="form-control"
-                          id="selected-package"
-                          name="selected_package"
-                          required
-                        >
-                          <option disabled selected value="">
-                            Selecciona un Paquete
-                          </option>
-                          <option value="Básico Website — $950">
-                            Básico Website — $950
-                          </option>
-                          <option value="Completo Website — $1950">
-                            Completo Website — $1950
-                          </option>
-                          <option value="Bilingüe Add-On — $399">
-                            Bilingüe Add-On — $399
-                          </option>
-                          <option value="SEO — $299/month">
-                            SEO — $299/month
-                          </option>
-                          <option value="SEO+ — $699/month">
-                            SEO+ — $699/month
-                          </option>
-                          <option value="Aún no estoy seguro">
-                            Aún no estoy seguro
-                          </option>
-                        </select>
-                      </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                      <div class="form-group">
-                        <label for="project-timeline">Tiempo Ideal</label
-                        ><select
-                          class="form-control"
-                          id="project-timeline"
-                          name="timeline"
-                        >
-                          <option value="">Selecciona un plazo</option>
-                          <option>Lo antes posible</option>
-                          <option>Dentro de 2–4 semanas</option>
-                          <option>Dentro de 1–2 meses</option>
-                          <option>
-                            Más de 2 meses / Planeando con anticipación
-                          </option>
-                          <option>Aún no estoy seguro</option>
-                        </select>
-                      </div>
-                    </div>
-                    <div class="col-12">
-                      <div class="form-group">
-                        <label>¿En qué podemos ayudarte?</label>
-                        <div class="service-checks">
-                          <label
-                            ><input
-                              type="checkbox"
-                              name="services[]"
-                              value="Diseño Web"
-                            /><span>Diseño Web</span></label
-                          ><label
-                            ><input
-                              type="checkbox"
-                              name="services[]"
-                              value="Sistema de Citas en Línea"
-                            /><span>Sistema de Citas en Línea</span></label
-                          ><label
-                            ><input
-                              type="checkbox"
-                              name="services[]"
-                              value="Bilingüe Website"
-                            /><span>Bilingüe Website</span></label
-                          ><label
-                            ><input
-                              type="checkbox"
-                              name="services[]"
-                              value="SEO Local"
-                            /><span>SEO Local</span></label
-                          ><label
-                            ><input
-                              type="checkbox"
-                              name="services[]"
-                              value="Perfil de Empresa en Google"
-                            /><span>Perfil de Empresa en Google</span></label
-                          ><label
-                            ><input
-                              type="checkbox"
-                              name="services[]"
-                              value="Automatización de Negocios"
-                            /><span>Automatización de Negocios</span></label
-                          >
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-12">
-                      <div class="form-group">
-                        <label for="contact-message"
-                          >Cuéntanos Sobre tu Proyecto *</label
-                        ><textarea
-                          class="form-control"
-                          id="contact-message"
-                          name="message"
-                          placeholder="¿A qué se dedica tu negocio y qué te gustaría lograr con tu sitio web o presencia en línea?"
-                          required
-                        ></textarea>
-                      </div>
-                    </div>
-                    <div class="col-12">
-                      <button
-                        class="btn btn-bordered active btn-block mt-2"
-                        type="submit"
-                      >
-                        <span class="text-white pr-3"
-                          ><i class="fas fa-paper-plane"></i></span
-                        >Solicitar Mi Consulta Gratuita
-                      </button>
-                      <p class="contact-privacy-note">
-                        <i class="fas fa-lock"></i> Tu información se utilizará
-                        únicamente para responder a tu solicitud de consulta.
-                      </p>
-                    </div>
-                  </div>
-                </form>
-                <p class="form-message"></p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!--====== Contact Area End ======-->
-      <!--====== Footer Area Start ======-->
-      <footer class="section footer-area ptb_0">
-        <!-- Footer Top -->
-        <div class="footer-top ptb_80">
-          <div class="container">
-            <div class="row justify-content-between">
-              <div class="col-12 col-lg-4 footer-brand-column">
-                <div class="footer-items footer-brand">
-                  <a href="index.html">
-                    <img
-                      src="../assets/img/Sakireem/sakireem_logo_white.png"
-                      alt="Sakireem Solutions"
-                      width="168"
-                      height="84"
-                      loading="lazy"
-                    />
-                  </a>
-                  <p>
-                    Diseñamos sitios web bilingües para negocios locales y les
-                    ayudamos a atraer clientes con SEO local y citas en línea.
-                  </p>
-                </div>
-              </div>
-              <div class="col-12 col-sm-4 col-lg">
-                <!-- Footer Items -->
-                <div class="footer-items footer-links">
-                  <!-- Footer Title -->
-                  <h3 class="footer-title text-uppercase text-white mb-2">
-                    ENLACES RÁPIDOS
-                  </h3>
-                  <ul>
-                    <li class="py-2">
-                      <a class="text-white scroll" href="#home">Inicio</a>
-                    </li>
-                    <li class="py-2">
-                      <a class="text-white scroll" href="#about"
-                        >Sobre Nosotros</a
-                      >
-                    </li>
-                    <li class="py-2">
-                      <a class="text-white scroll" href="#services"
-                        >Servicios</a
-                      >
-                    </li>
-                    <li class="py-2">
-                      <a class="text-white scroll" href="#pricing">Precios</a>
-                    </li>
-                    <li class="py-2">
-                      <a class="text-white" href="portafolio.html"
-                        >Portafolio</a
-                      >
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <div class="col-12 col-sm-4 col-lg">
-                <!-- Footer Items -->
-                <div class="footer-items footer-services">
-                  <!-- Footer Title -->
-                  <h3 class="footer-title text-uppercase text-white mb-2">
-                    SERVICIOS
-                  </h3>
-                  <ul>
-                    <li class="py-2 text-white">Diseño Web</li>
-                    <li class="py-2 text-white">Sistema de Citas en Línea</li>
-                    <li class="py-2 text-white">SEO Local</li>
-                    <li class="py-2 text-white">Mantenimiento Web</li>
-                    <li class="py-2 text-white">Perfil de Empresa en Google</li>
-                    <li class="py-2 text-white">Automatización de Negocios</li>
-                  </ul>
-                </div>
-              </div>
-              <div class="col-12 col-sm-4 col-lg">
-                <!-- Footer Items -->
-                <div class="footer-items follow-us">
-                  <!-- Footer Title -->
-                  <h3 class="footer-title text-uppercase text-white mb-2">
-                    Social Media
-                  </h3>
-                  <p class="text-white mb-2">
-                    Follow us on social media to see our latest projects,
-                    helpful marketing tips, and success stories from businesses
-                    we've helped grow online.
-                  </p>
-                  <!-- Social Icons -->
-                  <ul class="social-icons list-inline pt-2">
-                    <li class="list-inline-item px-1">
-                      <a
-                        href="https://www.facebook.com/profile.php?id=61593287038053"
-                        ><i class="text-white fab fa-facebook"></i
-                      ></a>
-                    </li>
-                    <!-- <li class="list-inline-item px-1">
-                      <a href="#"><i class="text-white fab fa-twitter"></i></a>
-                    </li> -->
-                    <li class="list-inline-item px-1">
-                      <a
-                        href="https://www.google.com/maps/place/Sakireem+Digital+Solutions/@34.1443183,-116.4967489,7z/data=!3m1!4b1!4m6!3m5!1s0x6042e70244bbdeaf:0xc370d03afbe803f2!8m2!3d34.168035!4d-113.856674!16s%2Fg%2F11z_19bhrs?authuser=1&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D"
-                        ><i
-                          class="text-white fas fa-map-marker-alt"
-                          aria-hidden="true"
-                        ></i
-                      ></a>
-                    </li>
-                    <li class="list-inline-item px-1">
-                      <a
-                        href="https://wa.me/4243249963"
-                        aria-label="Chat with Sakireem Solutions on WhatsApp"
-                      >
-                        <i
-                          class="text-white fab fa-whatsapp"
-                          aria-hidden="true"
-                        ></i>
-                      </a>
-                    </li>
-                    <li class="list-inline-item px-1">
-                      <a href="https://www.instagram.com/sakireemsolutions/"
-                        ><i class="text-white fab fa-instagram"></i
-                      ></a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Footer Bottom -->
-        <div class="footer-bottom">
-          <div class="container">
-            <div class="row">
-              <div class="col-12">
-                <!-- Copyright Area -->
-                <div
-                  class="copyright-area d-flex flex-wrap justify-content-center justify-content-sm-between text-center py-4"
-                >
-                  <!-- Copyright Left -->
-                  <div class="text-white copyright-left">
-                    &copy; <span id="current-year"></span> Sakireem Solutions.
-                    Todos los derechos reservados.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </footer>
-      <!--====== Footer Area End ======-->
-      <!--====== Modal Responsive Menu Area Start ======-->
-      <div id="menu" class="modal fade p-0">
-        <div class="modal-dialog dialog-animated">
-          <div class="modal-content h-100">
-            <div class="modal-header" data-dismiss="modal">
-              Menu <i class="far fa-times-circle icon-close"></i>
-            </div>
-            <div class="menu modal-body">
-              <div class="row w-100">
-                <div class="items p-0 col-12 text-center"></div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <nav aria-label="Pie de página">
+          <ul>
+            <li><a href="#services">Servicios</a></li>
+            <li><a href="#pricing">Precios</a></li>
+            <li><a href="portafolio.html">Portafolio</a></li>
+            <li><a href="#faq">Preguntas</a></li>
+            <li><a href="#contact">Contacto</a></li>
+          </ul>
+        </nav>
+        <ul class="footer-social">
+          <li><a href="https://www.facebook.com/profile.php?id=61593287038053" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#icon-facebook" /></svg></a></li>
+          <li><a href="https://www.instagram.com/sakireemsolutions/" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#icon-instagram" /></svg></a></li>
+          <li><a href="https://wa.me/14243249963" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#icon-chat" /></svg></a></li>
+          <li><a href="https://www.google.com/maps/place/Sakireem+Digital+Solutions/@34.1443183,-116.4967489,7z/data=!3m1!4b1!4m6!3m5!1s0x6042e70244bbdeaf:0xc370d03afbe803f2!8m2!3d34.168035!4d-113.856674!16s%2Fg%2F11z_19bhrs?authuser=1&amp;entry=ttu&amp;g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D" aria-label="Google Maps"><svg class="icon" aria-hidden="true"><use href="#icon-pin" /></svg></a></li>
+        </ul>
       </div>
-      <!--====== Modal Responsive Menu Area End ======-->
-    </div>
+      <p class="footer-legal">© <span id="current-year">2026</span> Sakireem Solutions. Todos los derechos reservados.</p>
+    </footer>
 
-    <!-- ***** All jQuery Plugins ***** -->
+    <svg class="icon-sprite" width="0" height="0" aria-hidden="true">
+      <symbol id="icon-web" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.5" /><path d="M12 17v3M8 20h8" /></symbol>
+      <symbol id="icon-growth" viewBox="0 0 24 24"><path d="M3 17 9 11l4 4 8-8M15 7h6v6" /></symbol>
+      <symbol id="icon-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5" /><rect x="13" y="13" width="8" height="8" rx="1.5" /><path d="M7 11v6h6" /></symbol>
+      <symbol id="icon-ai" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2.5" /><path d="M12 8V4M8.5 13v2M15.5 13v2" /></symbol>
+      <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.500a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" /></symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5" /><path d="m3.5 6.5 8.5 7 8.5-7" /></symbol>
+      <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.5 3.300ZM9 9.500c0 3 2.5 5.5 5.5 5.500l1-1.7-2-1-1 .8a4 4 0 0 1-1.7-1.700l.8-1-1-2Z" /></symbol>
+      <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18" /></symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21c5-5.5 7-8.5 7-11.500a7 7 0 0 0-14 0C5 12.5 7 15.5 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></symbol>
+      <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M10 21v-7H7v-3.500h3V8a4 4 0 0 1 4-4h3v3.500h-2.500a1 1 0 0 0-1 1v2H17L16.3 14h-2.800v7Z" /></symbol>
+      <symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" /><circle cx="12" cy="12" r="4" /><path d="M16.8 7.200h.01" /></symbol>
+    </svg>
 
-    <!-- jQuery(necessary for all JavaScript plugins) -->
-    <script src="../assets/js/jquery/jquery-3.5.1.min.js"></script>
-
-    <!-- Bootstrap js -->
-    <script src="../assets/js/bootstrap/popper.min.js"></script>
-    <script src="../assets/js/bootstrap/bootstrap.min.js"></script>
-
-    <!-- Plugins js -->
-    <script src="../assets/js/plugins/plugins.min.js"></script>
-
-    <!-- Active js -->
-    <script src="../assets/js/active.js"></script>
-    <script>
-      document.getElementById('current-year').textContent =
-        new Date().getFullYear();
-    </script>
-
-    <script>
-      document.querySelectorAll('.price-flip-cta').forEach((button) => {
-        button.addEventListener('click', () => {
-          const packageSelect = document.getElementById('selected-package');
-          const selectedPlan = button.dataset.plan;
-          if (packageSelect && selectedPlan) {
-            packageSelect.value = selectedPlan;
-            packageSelect.classList.add('package-selected');
-            window.setTimeout(
-              () => packageSelect.classList.remove('package-selected'),
-              1200,
-            );
-          }
-        });
-      });
-    </script>
-
-    <script>
-      document.querySelectorAll('.faq-question').forEach((button) => {
-        button.addEventListener('click', () => {
-          const item = button.closest('.faq-item');
-          const isOpen = item.classList.contains('active');
-          document.querySelectorAll('.faq-item.active').forEach((openItem) => {
-            if (openItem !== item) {
-              openItem.classList.remove('active');
-              openItem
-                .querySelector('.faq-question')
-                .setAttribute('aria-expanded', 'false');
-            }
-          });
-          item.classList.toggle('active', !isOpen);
-          button.setAttribute('aria-expanded', String(!isOpen));
-        });
-      });
-    </script>
-
-    <script>
-      (function () {
-        const contactForm = document.getElementById('contact-form');
-
-        if (contactForm) {
-          contactForm.addEventListener('submit', function () {
-            sessionStorage.setItem('sakireemLeadSubmitted', 'true');
-            sessionStorage.setItem('sakireemFormSubmitted', 'true');
-          });
-        }
-
-        window.addEventListener('pageshow', function () {
-          if (
-            contactForm &&
-            sessionStorage.getItem('sakireemFormSubmitted') === 'true'
-          ) {
-            contactForm.reset();
-            sessionStorage.removeItem('sakireemFormSubmitted');
-          }
-        });
-
-        document.querySelectorAll('.price-flip-cta').forEach((button) => {
-          button.addEventListener('click', function () {
-            if (typeof gtag === 'function') {
-              gtag('event', 'pricing_start_now', {
-                plan: button.dataset.plan || 'unknown',
-                site_language: 'es',
-              });
-            }
-          });
-        });
-
-        document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
-          link.addEventListener('click', function () {
-            if (typeof gtag === 'function') {
-              gtag('event', 'phone_click', {
-                site_language: 'es',
-              });
-            }
-          });
-        });
-
-        document.querySelectorAll('.sonoran-language-link').forEach((link) => {
-          link.addEventListener('click', function () {
-            if (typeof gtag === 'function') {
-              gtag('event', 'language_switch', {
-                from_language: 'es',
-                to_language: 'en',
-              });
-            }
-          });
-        });
-
-        document
-          .querySelectorAll(
-            'a[href*="portfolio.html"], a[href*="portafolio.html"]',
-          )
-          .forEach((link) => {
-            const text = (link.textContent || '').toLowerCase();
-            if (text.includes('portafolio') || text.includes('portfolio')) {
-              link.addEventListener('click', function () {
-                if (typeof gtag === 'function') {
-                  gtag('event', 'portfolio_click', {
-                    site_language: 'es',
-                  });
-                }
-              });
-            }
-          });
-      })();
-    </script>
-    <script src="../assets/js/sonoran.js" defer></script>
+    <script src="../assets/js/site.js" defer></script>
     <script
       src="https://chimerical-squirrel-70a893.netlify.app/assets/chat/widget.js"
       data-bot="sakireem"

@@ -13,4 +13,16 @@
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://www.sakireemsolutions.com/es/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sakireemsolutions.com/" />
   </url>
+  <url>
+    <loc>https://www.sakireemsolutions.com/portfolio.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sakireemsolutions.com/portfolio.html" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://www.sakireemsolutions.com/es/portafolio.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sakireemsolutions.com/portfolio.html" />
+  </url>
+  <url>
+    <loc>https://www.sakireemsolutions.com/es/portafolio.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sakireemsolutions.com/portfolio.html" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://www.sakireemsolutions.com/es/portafolio.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sakireemsolutions.com/portfolio.html" />
+  </url>
 </urlset>
