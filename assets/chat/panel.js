@@ -8,16 +8,16 @@ const translations = {
     preview: "Preview · FAQ replies",
     ai: "Preview · AI replies",
     live: "AI assistant",
-    limit: "Chat is busy right now. Please try later or contact the business through its website.",
-    paused: "This assistant is currently paused. Please contact the business through its website.",
-    monthly: "This assistant has reached its monthly conversation allowance. Please contact the business through its website.",
-    conversationLimit: "This conversation has reached its message limit. Please contact the business through its website.",
+    limit: "Chat is busy right now. Please try later or contact the business directly.",
+    paused: "This assistant is currently paused. Please contact the business directly.",
+    monthly: "This assistant has reached its monthly conversation allowance. Please contact the business directly.",
+    conversationLimit: "This conversation has reached its message limit. Please contact the business directly.",
     pending: "Your previous request is still processing. Please try again shortly.",
     code: "Preview access code",
     invalidCode: "Enter the correct preview access code and try again.",
-    failed: "I couldn’t get an AI reply. Try again or contact the business through its website.",
+    failed: "I couldn’t get an AI reply. Try again or contact the business directly.",
     unavailable: "This chat preview is unavailable.",
-    fallback: "I don’t have an answer for that question. Please contact the business through its website.",
+    fallback: "I don’t have an answer for that question. Please contact the business directly.",
     welcome: name => `Hello, welcome to ${name}.`,
     offerHelp: "How can I assist you today?",
     typing: "Assistant is typing.",
@@ -25,22 +25,25 @@ const translations = {
     placeholder: "Type a question",
     send: "Send",
     conversation: "Conversation",
-    contact: "Contact options"
+    contact: "Contact options",
+    questions: "Suggested questions",
+    contactPage: "Contact page",
+    switchLanguage: "Español"
   },
   es: {
     preview: "Vista previa · Preguntas frecuentes",
     ai: "Vista previa · Respuestas con IA",
     live: "Asistente con IA",
-    limit: "El chat está ocupado. Intenta más tarde o comunícate con la empresa a través de su sitio web.",
-    paused: "Este asistente está pausado. Comunícate con la empresa a través de su sitio web.",
-    monthly: "Este asistente alcanzó su límite mensual de conversaciones. Comunícate con la empresa a través de su sitio web.",
-    conversationLimit: "Esta conversación alcanzó su límite de mensajes. Comunícate con la empresa a través de su sitio web.",
+    limit: "El chat está ocupado. Intenta más tarde o comunícate directamente con la empresa.",
+    paused: "Este asistente está pausado. Comunícate directamente con la empresa.",
+    monthly: "Este asistente alcanzó su límite mensual de conversaciones. Comunícate directamente con la empresa.",
+    conversationLimit: "Esta conversación alcanzó su límite de mensajes. Comunícate directamente con la empresa.",
     pending: "Tu solicitud anterior sigue en proceso. Intenta de nuevo en un momento.",
     code: "Código de acceso a la vista previa",
     invalidCode: "Verifica el código de acceso e inténtalo de nuevo.",
-    failed: "No pude obtener una respuesta de la IA. Intenta de nuevo o comunícate con la empresa a través de su sitio web.",
+    failed: "No pude obtener una respuesta de la IA. Intenta de nuevo o comunícate directamente con la empresa.",
     unavailable: "Esta vista previa del chat no está disponible.",
-    fallback: "No tengo una respuesta para esa pregunta. Comunícate con la empresa a través de su sitio web.",
+    fallback: "No tengo una respuesta para esa pregunta. Comunícate directamente con la empresa.",
     welcome: name => `Hola, te damos la bienvenida a ${name}.`,
     offerHelp: "¿En qué puedo ayudarte hoy?",
     typing: "El asistente está escribiendo.",
@@ -48,7 +51,10 @@ const translations = {
     placeholder: "Escribe una pregunta",
     send: "Enviar",
     conversation: "Conversación",
-    contact: "Opciones de contacto"
+    contact: "Opciones de contacto",
+    questions: "Preguntas sugeridas",
+    contactPage: "Página de contacto",
+    switchLanguage: "English"
   }
 };
 
@@ -67,7 +73,16 @@ codeField.required = hosted;
 codeField.placeholder = copy.code;
 codeField.setAttribute("aria-label", copy.code);
 let previewCode = "";
+const HISTORY_LIMIT = 12;
 const history = [];
+let questions = document.getElementById("questions");
+if (!questions) {
+  questions = document.createElement("div");
+  questions.id = "questions";
+  form.before(questions);
+}
+questions.setAttribute("role", "group");
+questions.setAttribute("aria-label", copy.questions);
 messages.setAttribute("aria-label", copy.conversation);
 actions.setAttribute("aria-label", copy.contact);
 field.placeholder = copy.placeholder;
@@ -82,11 +97,48 @@ field.addEventListener("input", syncSendButton);
 syncSendButton();
 document.getElementById("preview").textContent = publicMode ? copy.live : (aiEnabled ? copy.ai : copy.preview);
 
+const parentOrigin = window.parent === window ? null
+  : document.body.dataset.parentOrigin || params.get("parentOrigin");
+
 function messageBubble(text, visitor = false) {
   const bubble = document.createElement("p");
   bubble.className = visitor ? "message visitor" : "message";
-  bubble.textContent = text;
+  if (visitor) bubble.textContent = text;
+  else bubble.append(linkedText(text));
   return bubble;
+}
+
+// Turns web addresses, emails and phone numbers into links. Everything else stays plain text.
+const linkPattern = /\[([^\]\n]{1,120})\]\((https?:\/\/[^\s()]+)\)|(https?:\/\/[^\s<>"]+|www\.[^\s<>"]+)|([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|((?<![\d.\/-])(?:\+?1[\s.-]?)?(?:\(\d{3}\)\s?|\d{3}[\s.-])\d{3}[\s.-]\d{4}(?![\d-])|(?<![\d+])\+\d[\d ().-]{6,17}\d)/g;
+
+function linkedText(text) {
+  const result = document.createDocumentFragment();
+  let position = 0;
+  for (const match of text.matchAll(linkPattern)) {
+    let [found, label, labelledUrl, url, email, phone] = match;
+    if (url) {
+      url = url.replace(/[.,;:!?'*\]]+$/, "");
+      if (!url.includes("(")) url = url.replace(/\)+[.,;:!?]*$/, "");
+      found = url;
+    }
+    const link = document.createElement("a");
+    link.textContent = label || found;
+    if (phone) link.href = "tel:" + phone.replace(/[^\d+]/g, "");
+    else if (email) link.href = "mailto:" + email;
+    else {
+      let target;
+      try { target = new URL(labelledUrl || (/^www\./i.test(url) ? "https://" + url : url)); } catch { continue; }
+      link.href = target.href;
+      // Pages on the business's own site open in the same tab, where the chat carries on.
+      const sameSite = parentOrigin && target.origin === parentOrigin;
+      link.target = sameSite ? "_top" : "_blank";
+      link.rel = sameSite ? "noreferrer" : "noopener noreferrer";
+    }
+    result.append(text.slice(position, match.index), link);
+    position = match.index + found.length;
+  }
+  result.append(text.slice(position));
+  return result;
 }
 
 function appendMessage(text, visitor = false) {
@@ -107,16 +159,15 @@ function updateTimestamp(timestamp, now) {
   if (timestamp.textContent !== text) timestamp.textContent = text;
 }
 
-function appendReply(text, typingBubble) {
+function appendReply(text, typingBubble, now = new Date()) {
   const turn = document.createElement("div");
   turn.className = "assistant-turn";
-  const now = new Date();
   const timestamp = document.createElement("time");
   timestamp.className = "reply-time";
   timestamp.dateTime = now.toISOString();
   timestamp.title = exactTime.format(now);
   timestamp.setAttribute("aria-live", "off");
-  updateTimestamp(timestamp, now.getTime());
+  updateTimestamp(timestamp, Date.now());
   turn.append(messageBubble(text), timestamp);
   if (typingBubble) typingBubble.replaceWith(turn);
   else messages.append(turn);
@@ -125,6 +176,26 @@ function appendReply(text, typingBubble) {
     const now = Date.now();
     for (const stamp of messages.querySelectorAll(".reply-time")) updateTimestamp(stamp, now);
   }, 15000);
+  return turn;
+}
+
+// Gives the visitor a way to reach the business whenever the assistant cannot help.
+function addContactOptions(turn) {
+  const links = [...document.querySelectorAll("#contact a")].map(link => link.cloneNode(true));
+  if (managed?.contactUrl) {
+    const link = document.createElement("a");
+    link.href = managed.contactUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = copy.contactPage;
+    links.push(link);
+  }
+  if (!links.length) return;
+  const row = document.createElement("div");
+  row.className = "contact-links";
+  row.append(...links);
+  turn.append(row);
+  messages.scrollTop = messages.scrollHeight;
 }
 
 function showTyping() {
@@ -154,13 +225,35 @@ async function start() {
   }
   const content = managed ? {actions:[]} : bot[language];
   const sessionKey = `sakireem-chat-session:${id}:${publicMode ? "public" : "preview"}`;
+  // The chat follows the visitor between pages of the same site. It lasts as long as the
+  // browser tab, or 30 idle minutes, which is also when the server ends a conversation.
+  const idleLimit = 30 * 60000;
   let conversationId = null;
-  try { conversationId = JSON.parse(sessionStorage.getItem(sessionKey) || "null")?.id || null; } catch {}
+  let turns = [];
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(sessionKey) || "null");
+    if (saved && Date.now() - saved.at < idleLimit) {
+      const isText = value => typeof value === "string" && value;
+      const savedTurns = Array.isArray(saved.turns) ? saved.turns.filter(turn => isText(turn?.text) && Number.isFinite(turn.at)) : [];
+      const savedHistory = Array.isArray(saved.history) ? saved.history.filter(entry =>
+        ["user", "assistant"].includes(entry?.role) && isText(entry.content)) : [];
+      conversationId = saved.id || null;
+      turns = savedTurns;
+      history.push(...savedHistory.slice(-HISTORY_LIMIT));
+    }
+  } catch {}
+  function saveChat() {
+    turns = turns.slice(-60);
+    try { sessionStorage.setItem(sessionKey, JSON.stringify({id:conversationId, at:Date.now(), turns, history})); } catch {}
+  }
+  function rememberTurn(text, visitor = false) {
+    turns.push({text, visitor, at:Date.now()});
+    saveChat();
+  }
   function rememberSession(id) {
     if (!id) return;
-    if (conversationId && conversationId !== id) history.length = 0;
     conversationId = id;
-    try { sessionStorage.setItem(sessionKey, JSON.stringify({id})); } catch {}
+    saveChat();
   }
 
   document.title = bot.name;
@@ -168,6 +261,42 @@ async function start() {
   if (bot.accent) document.body.style.setProperty("--accent", bot.accent);
   appendMessage(managed?.greeting || copy.welcome(bot.name));
   if (!managed?.greeting) appendMessage(copy.offerHelp);
+  for (const turn of turns) {
+    if (turn.visitor) appendMessage(turn.text, true);
+    else appendReply(turn.text, null, new Date(turn.at));
+  }
+
+  const suggestions = managed ? managed.suggestions ?? [] : content.faqs.map(faq => faq.question).slice(0, 4);
+  for (const question of turns.length ? [] : suggestions) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = question;
+    button.addEventListener("click", () => {
+      if (send.disabled) return;
+      field.value = question;
+      syncSendButton();
+      form.requestSubmit();
+    });
+    questions.append(button);
+  }
+  questions.hidden = !questions.childElementCount;
+
+  const otherLanguage = language === "es" ? "en" : "es";
+  const languageButton = document.createElement("button");
+  if (managed ? managed.languages?.includes(otherLanguage) : bot[otherLanguage]) {
+    languageButton.type = "button";
+    languageButton.className = "language-switch";
+    languageButton.lang = otherLanguage;
+    languageButton.textContent = copy.switchLanguage;
+    languageButton.addEventListener("click", () => {
+      if (parentOrigin) window.parent.postMessage(`sakireem-chat-language-${otherLanguage}`, parentOrigin);
+      else {
+        params.set("lang", otherLanguage);
+        location.search = params;
+      }
+    });
+    document.getElementById("preview").append(" · ", languageButton);
+  }
   let requestActions = actions;
   if (managed) {
     requestActions = document.createElement("div");
@@ -177,9 +306,9 @@ async function start() {
   const showQuote = managed ? managed.quoteEnabled !== false :
     (id === "sakireem" && (publicMode || hosted)) || (id === "hvac-arizona-valley" && hosted);
   if (showQuote) {
-    addRequestForm(id, () => conversationId, requestActions);
+    addRequestForm(id, () => conversationId, requestActions, "quote", rememberTurn);
   }
-  if (managed?.serviceVisit) addRequestForm(id, () => conversationId, requestActions, "service_visit");
+  if (managed?.serviceVisit) addRequestForm(id, () => conversationId, requestActions, "service_visit", rememberTurn);
 
   if (managed?.bookingUrl) {
     const recordClick = () => {
@@ -228,11 +357,12 @@ async function start() {
     const question = field.value.trim();
     if (!question || send.disabled) return;
     appendMessage(question, true);
+    questions.hidden = true;
     if (document.activeElement === send) field.focus();
     field.value = "";
     syncSendButton();
     if (aiEnabled) {
-      send.disabled = true;
+      send.disabled = languageButton.disabled = true;
       form.setAttribute("aria-busy", "true");
       const bubble = showTyping();
       const showReply = (text) => appendReply(text, bubble);
@@ -244,7 +374,7 @@ async function start() {
         const response = await fetch("/api/chat", {
           method: "POST",
           headers,
-          body: JSON.stringify({ bot: id, language, message: question, history: history.slice(-4), conversationId, requestId: crypto.randomUUID() })
+          body: JSON.stringify({ bot: id, language, message: question, history: history.slice(-HISTORY_LIMIT), conversationId, requestId: crypto.randomUUID() })
         });
         if (hosted && response.status === 401) {
           previewCode = "";
@@ -262,11 +392,13 @@ async function start() {
         if (result.code === "invalid_session") {
           conversationId = null;
           history.length = 0;
+          turns = [];
           try { sessionStorage.removeItem(sessionKey); } catch {}
         }
         if (!response.ok) {
           const explanation = {bot_paused:copy.paused,monthly_limit:copy.monthly,conversation_limit:copy.conversationLimit,request_pending:copy.pending};
-          showReply(explanation[result.code] || (response.status === 429 ? copy.limit : copy.failed));
+          const turn = showReply(explanation[result.code] || (response.status === 429 ? copy.limit : copy.failed));
+          if (result.code !== "request_pending") addContactOptions(turn);
           return;
         }
         const { reply } = result;
@@ -279,12 +411,14 @@ async function start() {
         if (typeof reply !== "string" || !reply.trim()) throw new Error("Empty reply");
         showReply(reply);
         history.push({ role: "user", content: question }, { role: "assistant", content: reply.slice(0, 1200) });
-        if (history.length > 4) history.splice(0, history.length - 4);
+        if (history.length > HISTORY_LIMIT) history.splice(0, history.length - HISTORY_LIMIT);
+        rememberTurn(question, true);
+        rememberTurn(reply);
       } catch {
-        showReply(copy.failed);
+        addContactOptions(showReply(copy.failed));
       } finally {
         bubble.remove();
-        send.disabled = false;
+        send.disabled = languageButton.disabled = false;
         form.removeAttribute("aria-busy");
       }
       return;
@@ -297,6 +431,7 @@ async function start() {
     appendReply(answered?.matches ? answered.faq.answer : copy.fallback);
   });
   form.hidden = false;
+  messages.scrollTop = messages.scrollHeight;
 }
 
 start().catch(() => appendMessage(copy.unavailable));
@@ -349,7 +484,7 @@ function openBookingScheduler(trigger) {
   dialog.showModal();
 }
 
-function addRequestForm(bot, getConversationId, requestActions, kind = "quote") {
+function addRequestForm(bot, getConversationId, requestActions, kind, onSent) {
   const visit = kind === "service_visit";
   const phoneMode = managed?.phoneMode;
   const addressMode = managed?.addressMode;
@@ -367,7 +502,7 @@ function addRequestForm(bot, getConversationId, requestActions, kind = "quote") 
     test:"Vista previa: esta solicitud se marcará como prueba.",
     invalid:"Revisa tus datos de contacto y completa los campos obligatorios.",
     code:"Ingresa el código correcto en el chat y vuelve a intentarlo.",
-    retry:"No pudimos confirmar el envío. Intenta de nuevo o comunícate con la empresa a través de su sitio web."
+    retry:"No pudimos confirmar el envío. Intenta de nuevo o comunícate directamente con la empresa."
   } : {
     title:visit ? "Request a service visit" : "Request a quote in chat",
     name:"Name", contact:"Email or phone", email:"Email address",
@@ -379,7 +514,7 @@ function addRequestForm(bot, getConversationId, requestActions, kind = "quote") 
     test:"Preview: this request will be marked as a test.",
     invalid:"Check your contact details and complete the required fields.",
     code:"Enter the correct preview code in the chat and try again.",
-    retry:"We couldn’t confirm your submission. Try again or contact the business through its website."
+    retry:"We couldn’t confirm your submission. Try again or contact the business directly."
   };
   const button = document.createElement("button");
   button.type = "button";
@@ -453,6 +588,7 @@ function addRequestForm(bot, getConversationId, requestActions, kind = "quote") 
         previousBody = undefined;
         status.textContent = labels.sent;
         appendReply(labels.sent);
+        onSent(labels.sent);
       } else {
         status.textContent = response.status === 401 ? labels.code : response.status === 400 ? labels.invalid : labels.retry;
       }

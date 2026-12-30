@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { createManager } from "../chat-manager.mjs";
+import { contactOptions, suggestedQuestions } from "../widget-content.mjs";
 import { acceptsLanguage, managedEnabled, validSite, validSlug, widgetTicket } from "../widget-access.mjs";
 
 export const config = {
@@ -42,6 +43,43 @@ function launcherStyle(request, widget) {
     "Content-Type":"text/css; charset=utf-8","Cache-Control":"no-store",
     "X-Content-Type-Options":"nosniff","Cross-Origin-Resource-Policy":"cross-origin"
   }});
+}
+
+// Details the website needs before the chat opens. Only the installed website can read them.
+function launcherConfig(request, widget) {
+  const origin = request.headers.get("origin");
+  if (!validSite(widget.site_origin) || origin !== widget.site_origin) return unavailable(403);
+  return Response.json({
+    active:widget.is_live === true && widget.enabled === true,
+    languages:["en","es"].filter(language => acceptsLanguage(widget,language))
+  },{headers:{
+    "Cache-Control":"no-store","Access-Control-Allow-Origin":origin,"Vary":"Origin","X-Content-Type-Options":"nosniff"
+  }});
+}
+
+function contactLinks(widget, language) {
+  const {phone,dial,text,email} = contactOptions(widget);
+  const spanish = language === "es";
+  const links = [
+    phone && `<a href="tel:${dial}">${spanish ? "Llamar" : "Call"}<span class="sr-only"> ${escape(phone)}</span></a>`,
+    text && `<a class="contact-text" href="sms:${dial}">${spanish ? "Mensaje de texto" : "Text"}</a>`,
+    email && `<a href="mailto:${escape(email)}">${spanish ? "Correo" : "Email"}<span class="sr-only"> ${escape(email)}</span></a>`
+  ].filter(Boolean);
+  return links.length ? `<nav id="contact" class="contact-links" aria-label="${spanish ? "Contactar al negocio" : "Contact the business"}">${links.join("")}</nav>` : "";
+}
+
+// Suggestions are optional, so slow or failed lookups never hold up the chat.
+async function panelQuestions(manager, bot, language) {
+  let timer;
+  const lookups = Promise.all([
+    manager.knowledge(bot,language),
+    manager.passages(bot,language === "es" ? "horario precio zona" : "hours price area")
+  ]).then(([facts,passages]) => suggestedQuestions(language,
+    [typeof facts === "string" ? facts : "", ...(Array.isArray(passages) ? passages.map(item => item.passage) : [])].join("\n")));
+  const timeout = new Promise(resolve => { timer = setTimeout(resolve,1500,[]); });
+  try { return await Promise.race([lookups,timeout]); }
+  catch { return []; }
+  finally { clearTimeout(timer); }
 }
 
 function panelBranding(widget, language) {
@@ -102,6 +140,7 @@ function pausedPanel(widget, language, origin, branding) {
     <title>${name}</title>${branding.head}<script src="/assets/chat/panel-controls.js" defer></script></head><body class="managed-panel" data-parent-origin="${escape(origin)}">
     <header class="brand-header">${branding.logoMarkup}<div><h1>${name}</h1></div></header>
     <main id="messages"><p class="message">${message}</p></main>
+    ${contactLinks(widget,language)}
     ${branding.badge}</body></html>`;
   return panelResponse(html, origin, false, branding);
 }
@@ -111,13 +150,16 @@ export default async function showWidget(request) {
   const params = new URL(request.url).searchParams;
   const bot = params.get("bot");
   const launcher = params.get("asset") === "launcher";
-  const publicMode = launcher || params.get("preview") !== "hosted";
+  const launcherSettings = params.get("asset") === "config";
+  const publicMode = launcher || launcherSettings || params.get("preview") !== "hosted";
   if (!validSlug(bot)) return unavailable(404);
   if (!managedEnabled(publicMode)) return unavailable(503);
   try {
-    const widget = await createManager().widget(bot);
+    const manager = createManager();
+    const widget = await manager.widget(bot);
     if (!widget || (publicMode && !validSite(widget.site_origin))) return unavailable(404);
     if (launcher) return launcherStyle(request,widget);
+    if (launcherSettings) return launcherConfig(request,widget);
     const requested = params.get("lang") === "es" ? "es" : "en";
     const language = !publicMode && !acceptsLanguage(widget,requested) ? null :
       widget.language_mode === "both" ? requested : widget.language_mode;
@@ -135,6 +177,9 @@ export default async function showWidget(request) {
       name:widget.name,
       greeting:language === "es" ? widget.greeting_es : widget.greeting_en,
       language,
+      languages:["en","es"].filter(option => acceptsLanguage(widget,option)),
+      suggestions:await panelQuestions(manager,bot,language),
+      contactUrl:safeLink(widget.contact_url, null),
       publicMode,
       phoneMode:widget.phone_mode,
       addressMode:widget.address_mode,
@@ -154,7 +199,7 @@ export default async function showWidget(request) {
       <form id="message-form" hidden>
         <input id="preview-code" type="password" maxlength="128" autocomplete="off" hidden>
         <div class="composer"><input id="message" type="text" maxlength="350" required><button id="send" type="submit" hidden></button></div>
-      </form><nav id="actions"></nav>${branding.badge}</body></html>`;
+      </form><nav id="actions"></nav>${contactLinks(widget,language)}${branding.badge}</body></html>`;
     return panelResponse(html, origin, true, branding, booking);
   } catch {
     console.error("Managed chat widget configuration unavailable");
