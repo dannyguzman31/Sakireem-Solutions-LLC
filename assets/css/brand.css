@@ -632,12 +632,15 @@ dd {
   padding-block: 9px;
   border-top: 1px solid var(--stone);
 }
+/* Rows, not columns, so the lines on both sides always meet. */
 .plans-two ul {
-  columns: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
   column-gap: 28px;
 }
-.plans-two li {
-  break-inside: avoid;
+.plans-two li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 .plan-featured {
   border-color: var(--charcoal);
@@ -660,7 +663,7 @@ dd {
   outline-offset: 3px;
 }
 .plans-footnote {
-  max-width: 44em;
+  text-align: justify;
   margin: 28px 0 0;
   color: var(--gray);
   font-size: 1rem;
@@ -1090,7 +1093,7 @@ dd {
     break-inside: avoid;
   }
   .plans-two ul {
-    columns: 1;
+    grid-template-columns: minmax(0, 1fr);
   }
   .split,
   .project,
@@ -1131,6 +1134,14 @@ dd {
   }
   .steps li {
     padding-right: 0;
+  }
+  /* Keeps "a month, ad spend separate" together. */
+  .plan-price small {
+    display: inline-block;
+  }
+  /* Splitting long words avoids wide gaps in narrow justified text. */
+  .plans-footnote {
+    hyphens: auto;
   }
   .contact-details li > * {
     gap: 12px;
