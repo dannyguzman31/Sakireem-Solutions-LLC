@@ -19,7 +19,7 @@ export function createManager({env=process.env,fetchImpl=fetch}={}){
   const response=await fetchImpl(`${parsed.origin}/rest/v1/rpc/${name}`,{
    method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(7000)
   });
-  if(!response.ok)throw new Error(`Manager database request failed (${response.status})`);
+  if(!response.ok)throw Object.assign(new Error(`Manager database request failed (${response.status})`),{status:response.status});
   return response.json();
  }
  return {
@@ -29,6 +29,11 @@ export function createManager({env=process.env,fetchImpl=fetch}={}){
    ...(widgetAccess ? {p_language:language,p_origin:widgetAccess.origin} : {})
   }),
   knowledge:(bot,language)=>rpc('chat_knowledge',{p_bot:bot,p_language:language}),
+  // Returns nothing until database update 024 is installed.
+  businessInfo:(bot)=>rpc('chat_business_info',{p_bot:bot}).catch(error=>{
+   if(error.status===404)return null;
+   throw error;
+  }),
   passages:(bot,question)=>rpc('chat_source_passages',{p_bot:bot,p_question:question}),
   widget:(bot)=>rpc('chat_widget_config',{p_bot:bot}),
   bookingClick:({bot,origin,language,id})=>rpc('chat_record_booking_click',{

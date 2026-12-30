@@ -21,6 +21,7 @@ test('backend admission gates OpenAI, records results, handles replay and databa
  globalThis.fetch=async(url,options)=>{
   calls.push({url,body:JSON.parse(options.body),headers:options.headers});
   if(url.endsWith('/chat_admit'))return failDB?new Response('{}',{status:503}):Response.json(decision);
+  if(url.endsWith('/chat_business_info'))return Response.json({message:'not installed'},{status:404});
   if(url.endsWith('/chat_knowledge'))return Response.json('Approved knowledge');
   if(url.endsWith('/chat_source_passages'))return Response.json([{title:'Source',passage:'Test published excerpt'}]);
   if(url.endsWith('/chat_finish_with_transcript'))return Response.json(true);

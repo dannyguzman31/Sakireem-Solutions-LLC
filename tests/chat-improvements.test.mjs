@@ -69,6 +69,7 @@ test("the assistant receives six exchanges and the client's contact details", as
     if (url.endsWith("/chat_widget_config")) return Response.json({name:"Client",language_mode:"both",
       quote_button_enabled:false,public_phone:"602-555-0142"});
     if (url.endsWith("/chat_admit_widget")) return Response.json({allowed:true,conversation_id:randomUUID()});
+    if (url.endsWith("/chat_business_info")) return Response.json(null);
     if (url.endsWith("/chat_knowledge")) return Response.json("Facts");
     if (url.endsWith("/chat_source_passages")) return Response.json([]);
     if (url.endsWith("/chat_finish_with_transcript")) return Response.json(true);
