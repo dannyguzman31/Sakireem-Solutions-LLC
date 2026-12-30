@@ -34,6 +34,13 @@ export function createManager({env=process.env,fetchImpl=fetch}={}){
    if(error.status===404)return null;
    throw error;
   }),
+  // Does nothing until database update 028 is installed.
+  unanswered:(requestId,question,language)=>rpc('chat_record_unanswered',{
+   p_request:requestId,p_question:question,p_language:language
+  }).catch(error=>{
+   if(error.status===404)return false;
+   throw error;
+  }),
   passages:(bot,question)=>rpc('chat_source_passages',{p_bot:bot,p_question:question}),
   widget:(bot)=>rpc('chat_widget_config',{p_bot:bot}),
   bookingClick:({bot,origin,language,id})=>rpc('chat_record_booking_click',{
