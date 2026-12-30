@@ -34,6 +34,7 @@ test("managed panel, origin tickets, preview AI and managed lead routing", async
     if (url.endsWith("/chat_admit_widget")) return Response.json({allowed:true,conversation_id:randomUUID()});
     if (url.endsWith("/chat_record_booking_click")) return Response.json(true);
     if (url.endsWith("/chat_submit_widget_intake")) return Response.json("saved");
+    if (url.endsWith("/chat_business_info")) return Response.json(null);
     if (url.endsWith("/chat_knowledge")) return Response.json(null);
     if (url.endsWith("/chat_source_passages")) return Response.json([]);
     if (url.endsWith("/chat_finish_with_transcript")) return Response.json(true);

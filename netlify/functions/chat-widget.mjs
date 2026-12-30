@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { createManager } from "../chat-manager.mjs";
 import { contactOptions, suggestedQuestions } from "../widget-content.mjs";
+import { businessFacts } from "../business-info.mjs";
 import { acceptsLanguage, managedEnabled, validSite, validSlug, widgetTicket } from "../widget-access.mjs";
 
 export const config = {
@@ -73,9 +74,10 @@ async function panelQuestions(manager, bot, language) {
   let timer;
   const lookups = Promise.all([
     manager.knowledge(bot,language),
+    manager.businessInfo(bot),
     manager.passages(bot,language === "es" ? "horario precio zona" : "hours price area")
-  ]).then(([facts,passages]) => suggestedQuestions(language,
-    [typeof facts === "string" ? facts : "", ...(Array.isArray(passages) ? passages.map(item => item.passage) : [])].join("\n")));
+  ]).then(([facts,info,passages]) => suggestedQuestions(language,
+    [typeof facts === "string" ? facts : "", businessFacts(info), ...(Array.isArray(passages) ? passages.map(item => item.passage) : [])].join("\n")));
   const timeout = new Promise(resolve => { timer = setTimeout(resolve,1500,[]); });
   try { return await Promise.race([lookups,timeout]); }
   catch { return []; }
