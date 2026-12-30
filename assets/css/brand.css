@@ -1,7 +1,7 @@
 /* Sakireem Solutions brand: colors, type, header and hero. */
 
-/* Stand-ins for Termina, which comes from Adobe Fonts. Once the Adobe Fonts
-   link is in the page, "termina" is used first and Archivo is the fallback. */
+/* Termina (Light 300 and Medium 500) comes from the Adobe Fonts link in each
+   page. Archivo is used only if Adobe Fonts cannot be reached. */
 @font-face {
   font-family: 'Archivo Expanded';
   src: url('../fonts/archivo-expanded.woff2') format('woff2');
@@ -155,7 +155,7 @@ body {
 .site-logo-name span {
   color: var(--orange-deep);
   font-size: 0.66rem;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.5em;
 }
 .site-nav-links,
@@ -560,7 +560,7 @@ dd {
   display: block;
   margin-bottom: 14px;
   color: var(--orange);
-  font: 400 2.4rem/1 var(--font-display);
+  font: 300 2.4rem/1 var(--font-display);
 }
 .steps h3 {
   font-size: 1.1rem;
@@ -766,11 +766,12 @@ dd {
 .contact-details .contact-founder {
   margin-top: 40px;
   font-family: var(--font-display);
+  font-weight: 300;
 }
 .contact-founder b {
   display: block;
   font-size: 1.25rem;
-  font-weight: 400;
+  font-weight: 300;
 }
 .contact-founder span {
   color: var(--orange-deep);
