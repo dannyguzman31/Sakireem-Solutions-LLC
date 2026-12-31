@@ -187,6 +187,7 @@ export default async function showWidget(request) {
       addressMode:widget.address_mode,
       serviceVisit:widget.service_visit_enabled === true,
       quoteEnabled:widget.quote_button_enabled !== false,
+      leadOffer:widget.lead_offer_enabled === true,
       bookingUrl,
       bookingEmbedUrl:booking?.url ?? null,
       ticket:publicMode ? widgetTicket(bot,language,origin,process.env.SUPABASE_SECRET_KEY.trim()) : null

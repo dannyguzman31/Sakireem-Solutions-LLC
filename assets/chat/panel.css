@@ -59,16 +59,17 @@ a { color: var(--accent); }
   border:1px solid #d4dde4;border-radius:12px;padding:16px;color:#15304a;background:white;
 }
 .quote-dialog::backdrop {background:#15304a88}
-.quote-dialog h2 {font-size:1.05rem;margin:0 0 12px}
-.quote-dialog label {display:block;margin:10px 0;font-size:.9rem}
-.quote-dialog input:not([type=checkbox]),.quote-dialog textarea {
+.quote-dialog h2, .lead-offer h2 {font-size:1.05rem;margin:0 0 12px}
+.quote-dialog label, .lead-offer label {display:block;margin:10px 0;font-size:.9rem}
+.quote-dialog input:not([type=checkbox]),.quote-dialog textarea,
+.lead-offer input:not([type=checkbox]),.lead-offer textarea {
   display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px;border:1px solid #8796a2;
   border-radius:6px;font:inherit;color:inherit;background:white;
 }
-.quote-dialog p {font-size:.85rem}
+.quote-dialog p, .lead-offer p {font-size:.85rem}
 .quote-buttons {display:flex;gap:8px;justify-content:flex-end}
-.quote-dialog form {display:block;padding:0}
-.quote-dialog button:disabled {opacity:.6;cursor:wait}
+.quote-dialog form, .lead-offer form:not([hidden]) {display:block;padding:0}
+.quote-dialog button:disabled, .lead-offer button:disabled {opacity:.6;cursor:wait}
 
 .message.typing {
   display: flex;
@@ -152,3 +153,10 @@ a { color: var(--accent); }
 .language-switch:disabled { opacity: .6; cursor: wait; }
 #questions button:focus-visible, .contact-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .language-switch:focus-visible { outline: 2px solid currentColor; }
+
+.lead-offer { flex: none; border: 1px solid #d4dde4; border-radius: 12px; padding: 12px; color: #182937; background: #fff; }
+.lead-offer .quote-buttons { flex-wrap: wrap; justify-content: flex-start; }
+.lead-offer .quote-buttons[hidden] { display: none; }
+.lead-offer .quote-buttons button { min-height: 36px; font-size: 13px; }
+.lead-offer .quote-buttons [data-decline] { color: #182937; background: #fff; border: 1px solid #71808c; }
+.lead-offer button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

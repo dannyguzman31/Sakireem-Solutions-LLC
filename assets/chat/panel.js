@@ -230,6 +230,9 @@ async function start() {
   const idleLimit = 30 * 60000;
   let conversationId = null;
   let turns = [];
+  // Null until the chat offers its contact form, then "open" until it is sent or declined.
+  let leadOffer = null;
+  let leadOfferCard = null;
   try {
     const saved = JSON.parse(sessionStorage.getItem(sessionKey) || "null");
     if (saved && Date.now() - saved.at < idleLimit) {
@@ -239,12 +242,13 @@ async function start() {
         ["user", "assistant"].includes(entry?.role) && isText(entry.content)) : [];
       conversationId = saved.id || null;
       turns = savedTurns;
+      if (["open", "closed"].includes(saved.leadOffer)) leadOffer = saved.leadOffer;
       history.push(...savedHistory.slice(-HISTORY_LIMIT));
     }
   } catch {}
   function saveChat() {
     turns = turns.slice(-60);
-    try { sessionStorage.setItem(sessionKey, JSON.stringify({id:conversationId, at:Date.now(), turns, history})); } catch {}
+    try { sessionStorage.setItem(sessionKey, JSON.stringify({id:conversationId, at:Date.now(), turns, history, leadOffer})); } catch {}
   }
   function rememberTurn(text, visitor = false) {
     turns.push({text, visitor, at:Date.now()});
@@ -253,6 +257,27 @@ async function start() {
   function rememberSession(id) {
     if (!id) return;
     conversationId = id;
+    saveChat();
+  }
+
+  function requestSent(text) {
+    closeLeadOffer();
+    rememberTurn(text);
+  }
+  function closeLeadOffer() {
+    leadOffer = "closed";
+    leadOfferCard?.remove();
+    leadOfferCard = null;
+    saveChat();
+  }
+  function showLeadOffer(question = "") {
+    leadOffer = "open";
+    leadOfferCard = createLeadOffer(id, bot.name, question, () => conversationId, requestSent, () => {
+      closeLeadOffer();
+      field.focus();
+    });
+    messages.append(leadOfferCard);
+    messages.scrollTop = messages.scrollHeight;
     saveChat();
   }
 
@@ -265,6 +290,8 @@ async function start() {
     if (turn.visitor) appendMessage(turn.text, true);
     else appendReply(turn.text, null, new Date(turn.at));
   }
+
+  if (managed?.leadOffer && leadOffer === "open") showLeadOffer(turns.findLast(turn => turn.visitor)?.text);
 
   const suggestions = managed ? managed.suggestions ?? [] : content.faqs.map(faq => faq.question).slice(0, 4);
   for (const question of turns.length ? [] : suggestions) {
@@ -306,9 +333,9 @@ async function start() {
   const showQuote = managed ? managed.quoteEnabled !== false :
     (id === "sakireem" && (publicMode || hosted)) || (id === "hvac-arizona-valley" && hosted);
   if (showQuote) {
-    addRequestForm(id, () => conversationId, requestActions, "quote", rememberTurn);
+    addRequestForm(id, () => conversationId, requestActions, "quote", requestSent);
   }
-  if (managed?.serviceVisit) addRequestForm(id, () => conversationId, requestActions, "service_visit", rememberTurn);
+  if (managed?.serviceVisit) addRequestForm(id, () => conversationId, requestActions, "service_visit", requestSent);
 
   if (managed?.bookingUrl) {
     const recordClick = () => {
@@ -374,7 +401,8 @@ async function start() {
         const response = await fetch("/api/chat", {
           method: "POST",
           headers,
-          body: JSON.stringify({ bot: id, language, message: question, history: history.slice(-HISTORY_LIMIT), conversationId, requestId: crypto.randomUUID() })
+          body: JSON.stringify({ bot: id, language, message: question, history: history.slice(-HISTORY_LIMIT), conversationId, requestId: crypto.randomUUID(),
+            ...(managed?.leadOffer && !leadOffer ? {canOfferForm:true} : {}) })
         });
         if (hosted && response.status === 401) {
           previewCode = "";
@@ -414,6 +442,8 @@ async function start() {
         if (history.length > HISTORY_LIMIT) history.splice(0, history.length - HISTORY_LIMIT);
         rememberTurn(question, true);
         rememberTurn(reply);
+        // A request may have been sent from the buttons while this reply was on its way.
+        if (result.offerForm === true && !leadOffer) showLeadOffer(question);
       } catch {
         addContactOptions(showReply(copy.failed));
       } finally {
@@ -484,14 +514,9 @@ function openBookingScheduler(trigger) {
   dialog.showModal();
 }
 
-function addRequestForm(bot, getConversationId, requestActions, kind, onSent) {
+function requestLabels(kind) {
   const visit = kind === "service_visit";
-  const phoneMode = managed?.phoneMode;
-  const addressMode = managed?.addressMode;
-  const showPhone = phoneMode === "optional" || phoneMode === "required";
-  const showAddress = addressMode === "optional" || addressMode === "required";
-  const titleId = `request-title-${kind}`;
-  const labels = language === "es" ? {
+  return language === "es" ? {
     title:visit ? "Solicitar una visita de servicio" : "Solicitar una cotización en el chat",
     name:"Nombre", contact:"Correo electrónico o teléfono", email:"Correo electrónico",
     phone:"Número de teléfono", address:"Dirección del servicio", time:"Día y horario preferidos",
@@ -516,6 +541,12 @@ function addRequestForm(bot, getConversationId, requestActions, kind, onSent) {
     code:"Enter the correct preview code in the chat and try again.",
     retry:"We couldn’t confirm your submission. Try again or contact the business directly."
   };
+}
+
+function addRequestForm(bot, getConversationId, requestActions, kind, onSent) {
+  const visit = kind === "service_visit";
+  const titleId = `request-title-${kind}`;
+  const labels = requestLabels(kind);
   const button = document.createElement("button");
   button.type = "button";
   button.className = "quote-open";
@@ -529,7 +560,56 @@ function addRequestForm(bot, getConversationId, requestActions, kind, onSent) {
   dialog.setAttribute("aria-labelledby",titleId);
   dialog.innerHTML = `<form>
     <h2 id="${titleId}">${labels.title}</h2>
-    ${hosted ? `<p>${labels.test}</p>` : ""}
+    ${requestFields(labels, visit)}
+    <div class="quote-buttons"><button type="button">${labels.close}</button><button type="submit">${labels.send}</button></div>
+  </form>`;
+  document.body.append(dialog);
+  const quote = dialog.querySelector("form");
+  const isSending = submitRequest(quote, labels, bot, getConversationId, kind, onSent);
+  button.onclick = () => dialog.showModal();
+  quote.querySelector('[type="button"]').onclick = () => dialog.close();
+  dialog.oncancel = event => { if (isSending()) event.preventDefault(); };
+}
+
+// The invitation shown under a reply. The form opens only when the visitor asks for it.
+function createLeadOffer(bot, name, question, getConversationId, onSent, onDecline) {
+  const spanish = language === "es";
+  const labels = {...requestLabels("quote"), project:spanish ? "¿Qué necesitas?" : "What do you need?"};
+  const card = document.createElement("section");
+  card.className = "lead-offer";
+  card.setAttribute("aria-labelledby", "lead-offer-title");
+  card.innerHTML = `<h2 id="lead-offer-title"></h2>
+    <div class="quote-buttons"><button type="button" data-open>${spanish ? "Sí, contáctenme" : "Yes, contact me"}</button><button type="button" data-decline>${spanish ? "No, gracias" : "No thanks"}</button></div>
+    <form hidden>${requestFields(labels, false)}
+      <div class="quote-buttons"><button type="submit">${spanish ? "Enviar" : "Send"}</button><button type="button" data-decline>${spanish ? "Cancelar" : "Cancel"}</button></div>
+    </form>`;
+  card.querySelector("h2").textContent = spanish ? `¿Quieres que ${name} se comunique contigo?` : `Would you like ${name} to contact you?`;
+  const quote = card.querySelector("form");
+  quote.elements.project.value = question;
+  submitRequest(quote, labels, bot, getConversationId, "quote", text => {
+    onSent(text);
+    field.focus();
+  });
+  card.querySelectorAll("[data-decline]").forEach(button => { button.onclick = onDecline; });
+  card.querySelector("[data-open]").onclick = event => {
+    event.currentTarget.parentElement.hidden = true;
+    quote.hidden = false;
+    quote.elements.name.focus({preventScroll:true});
+    messages.scrollTop += card.getBoundingClientRect().top - messages.getBoundingClientRect().top - 8;
+  };
+  return card;
+}
+
+function fieldShown(mode) {
+  return mode === "optional" || mode === "required";
+}
+
+function requestFields(labels, visit) {
+  const phoneMode = managed?.phoneMode;
+  const addressMode = managed?.addressMode;
+  const showPhone = fieldShown(phoneMode);
+  const showAddress = fieldShown(addressMode);
+  return `${hosted ? `<p>${labels.test}</p>` : ""}
     <label>${labels.name}<input name="name" autocomplete="name" maxlength="100" required></label>
     ${visit ? `<p>${labels.visitNote}</p>` : ""}
     <label>${phoneMode ? labels.email : labels.contact}<input name="contact" ${phoneMode ? 'type="email" autocomplete="email"' : ""} maxlength="254" ${showPhone && phoneMode === "required" ? "" : "required"}></label>
@@ -538,23 +618,20 @@ function addRequestForm(bot, getConversationId, requestActions, kind, onSent) {
     ${visit ? `<label>${labels.time}<input name="preferredTime" placeholder="${labels.timeExample}" maxlength="160" required></label>` : ""}
     <label>${labels.project}<textarea name="project" rows="3" maxlength="1000" required></textarea></label>
     <label class="quote-consent"><input name="confirmed" type="checkbox" required> ${labels.consent}</label>
-    <p role="status" aria-live="polite"></p>
-    <div class="quote-buttons"><button type="button">${labels.close}</button><button type="submit">${labels.send}</button></div>
-  </form>`;
-  document.body.append(dialog);
-  const quote = dialog.querySelector("form");
+    <p role="status" aria-live="polite"></p>`;
+}
+
+// Sends one request form. Returns a function that tells whether it is still sending.
+function submitRequest(quote, labels, bot, getConversationId, kind, onSent) {
+  const phoneMode = managed?.phoneMode;
   const controls = [...quote.elements];
   const syncContact = () => {
     if (phoneMode === "optional") quote.elements.contact.required = !quote.elements.phone.value.trim();
   };
   if (phoneMode === "optional") quote.elements.phone.addEventListener("input",syncContact);
-  const close = quote.querySelector('[type="button"]');
   const status = quote.querySelector('[role="status"]');
   let sending = false;
   let previousBody, requestId, quoteConversationId;
-  button.onclick = () => dialog.showModal();
-  close.onclick = () => dialog.close();
-  dialog.oncancel = event => { if (sending) event.preventDefault(); };
   quote.onsubmit = async event => {
     event.preventDefault();
     if (sending) return;
@@ -599,4 +676,5 @@ function addRequestForm(bot, getConversationId, requestActions, kind, onSent) {
       controls.forEach(control => control.disabled = false);
     }
   };
+  return () => sending;
 }
