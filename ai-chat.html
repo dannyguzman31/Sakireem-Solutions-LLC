@@ -159,16 +159,42 @@
             <a class="site-button site-button-light" href="#pricing">See prices</a>
           </div>
         </div>
-        <figure class="chat-example">
-          <figcaption>Example conversation</figcaption>
+        <figure class="chat-example" aria-label="Example conversation">
           <div class="chat-example-window">
-            <p class="chat-example-head">
-              <svg class="icon" aria-hidden="true"><use href="#icon-ai" /></svg>Chat assistant
-            </p>
-            <p class="chat-visitor">Are you open on Saturdays?</p>
-            <p class="chat-reply">Yes, we’re open Saturdays from 9 to 2. Would you like a quote or an appointment?</p>
-            <p class="chat-visitor" lang="es">¿Hablan español?</p>
-            <p class="chat-reply" lang="es">¡Sí! Con gusto te ayudamos en español.</p>
+            <div class="chat-example-head">
+              <img src="assets/img/brand/mark.svg" alt="" width="24" height="24" />
+              <p><b>Sakireem Chat</b> <span>Example</span></p>
+              <button
+                class="chat-example-pause"
+                type="button"
+                aria-label="Pause the example conversation"
+                data-pause="Pause"
+                data-play="Play"
+                data-label="the example conversation"
+              >
+                Pause
+              </button>
+            </div>
+            <ol>
+              <li class="chat-reply">
+                <span class="chat-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <p>Hi! How can we help you today?</p>
+              </li>
+              <li class="chat-visitor">
+                <p>Are you open on Saturdays?</p>
+              </li>
+              <li class="chat-reply">
+                <span class="chat-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <p>Yes, we’re open Saturdays from 9 to 2. Would you like a quote or an appointment?</p>
+              </li>
+              <li class="chat-visitor" lang="es">
+                <p>¿Hablan español?</p>
+              </li>
+              <li class="chat-reply" lang="es">
+                <span class="chat-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <p>¡Sí! Con gusto te ayudamos en español.</p>
+              </li>
+            </ol>
           </div>
         </figure>
       </section>

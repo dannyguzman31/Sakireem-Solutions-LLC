@@ -93,5 +93,16 @@ if (contactForm) {
   });
 }
 
+/* Pauses and plays the example chat on the AI Chat page. */
+const chatPause = document.querySelector('.chat-example-pause');
+if (chatPause) {
+  chatPause.addEventListener('click', () => {
+    const paused = chatPause.closest('.chat-example-window').classList.toggle('is-paused');
+    const { pause, play, label } = chatPause.dataset;
+    chatPause.textContent = paused ? play : pause;
+    chatPause.setAttribute('aria-label', `${chatPause.textContent} ${label}`);
+  });
+}
+
 const currentYear = document.getElementById('current-year');
 if (currentYear) currentYear.textContent = new Date().getFullYear();
