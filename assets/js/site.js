@@ -49,10 +49,31 @@ document.addEventListener('click', (event) => {
   }
 });
 
-/* A pricing button selects its package in the contact form. */
-document.querySelectorAll('.price-cta').forEach((button) => {
-  button.addEventListener('click', () => {
-    document.getElementById('selected-package').value = button.dataset.plan;
+/* A pricing button selects its package in the contact form. The AI Chat page
+   has no form, so its buttons open the home page with ?plan= in the address. */
+const packageSelect = document.getElementById('selected-package');
+if (packageSelect) {
+  document.querySelectorAll('.price-cta').forEach((button) => {
+    button.addEventListener('click', () => {
+      packageSelect.value = button.dataset.plan;
+    });
+  });
+  const plan = new URLSearchParams(location.search).get('plan');
+  const option = [...packageSelect.options].find((item) => plan && item.dataset.key === plan);
+  if (option) option.selected = true;
+}
+
+/* Opens the chat in the corner. If it did not load, the link goes to the
+   contact form instead. */
+document.querySelectorAll('.open-chat').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    const launcher = document
+      .querySelector('sakireem-chat-widget')
+      ?.shadowRoot?.querySelector('.chat-launcher');
+    if (!launcher) return;
+    event.preventDefault();
+    track('ai_chat_demo_click', { site_language: siteLanguage });
+    launcher.click();
   });
 });
 
