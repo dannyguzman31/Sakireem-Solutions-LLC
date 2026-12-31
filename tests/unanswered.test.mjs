@@ -5,10 +5,10 @@ import {splitReply} from "../netlify/unanswered.mjs";
 import chat from "../netlify/functions/chat.mjs";
 
 test("the hidden note never reaches the visitor", () => {
-  assert.deepEqual(splitReply("We open at 9."),{reply:"We open at 9.",question:null});
-  assert.deepEqual(splitReply("Please call us.\n[[UNANSWERED: Do you take  walk-ins?]]"),{reply:"Please call us.",question:"Do you take walk-ins?"});
-  assert.deepEqual(splitReply("[[unanswered: ¿Hay estacionamiento?]]\nLlámenos."),{reply:"Llámenos.",question:"¿Hay estacionamiento?"});
-  assert.deepEqual(splitReply("Call us. [UNANSWERED: Parking?]"),{reply:"Call us.",question:"Parking?"});
+  assert.deepEqual(splitReply("We open at 9."),{reply:"We open at 9.",offer:false,question:null});
+  assert.deepEqual(splitReply("Please call us.\n[[UNANSWERED: Do you take  walk-ins?]]"),{reply:"Please call us.",offer:false,question:"Do you take walk-ins?"});
+  assert.deepEqual(splitReply("[[unanswered: ¿Hay estacionamiento?]]\nLlámenos."),{reply:"Llámenos.",offer:false,question:"¿Hay estacionamiento?"});
+  assert.deepEqual(splitReply("Call us. [UNANSWERED: Parking?]"),{reply:"Call us.",offer:false,question:"Parking?"});
   for (const cut of ["[[UNANSWERED","[[UNANSWERED: Do you","[[UNANSWERED: Do you?]"]) assert.equal(splitReply(`Call us.\n${cut}`).reply,"Call us.");
   assert.equal(splitReply("Hours [[by appointment]] only.").reply,"Hours [[by appointment]] only.");
 });
