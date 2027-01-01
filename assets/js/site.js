@@ -21,6 +21,33 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+/* The menu bar hides while scrolling down and returns while scrolling up. It
+   stays at the top of the page, with the phone menu open, and for keyboard
+   users who move into it. */
+const siteHeader = document.querySelector('.site-header');
+let lastScroll = window.scrollY;
+
+window.addEventListener(
+  'scroll',
+  () => {
+    // Phones can bounce past the top and bottom. Those moves do not count.
+    const end = document.documentElement.scrollHeight - window.innerHeight;
+    const scroll = Math.min(Math.max(window.scrollY, 0), end);
+    const atTop = scroll <= siteHeader.offsetHeight;
+    if (!atTop && Math.abs(scroll - lastScroll) < 6) return;
+    const menuOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+    const inUse = siteHeader.querySelector(':focus-visible');
+    siteHeader.classList.toggle(
+      'is-hidden',
+      !atTop && scroll > lastScroll && !menuOpen && !inUse,
+    );
+    lastScroll = scroll;
+  },
+  { passive: true },
+);
+
+siteHeader.addEventListener('focusin', () => siteHeader.classList.remove('is-hidden'));
+
 /* Analytics */
 const siteLanguage = document.documentElement.lang.slice(0, 2);
 

@@ -33,7 +33,7 @@
   --font-display: 'termina', 'Archivo Expanded', Arial, sans-serif;
   --font-body: 'Inter', Arial, sans-serif;
 
-  --header-height: 76px;
+  --header-height: 60px;
   --services-height: 64px;
   --gutter: max(clamp(20px, 5vw, 80px), calc((100vw - 1360px) / 2));
   --ease-grow: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -124,6 +124,15 @@ body {
   background: var(--offwhite);
   border-bottom: 1px solid var(--stone);
 }
+/* Hidden while scrolling down, back as soon as someone scrolls up. */
+.site-header.is-hidden {
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    transition: transform 0.25s ease;
+  }
+}
 .site-nav {
   display: flex;
   align-items: center;
@@ -141,6 +150,13 @@ body {
 .site-logo img {
   width: auto;
   height: 36px;
+}
+.site-header .site-logo img {
+  height: 30px;
+}
+.site-nav-actions .site-button {
+  min-height: 44px;
+  padding: 8px 20px;
 }
 .site-nav-links,
 .site-nav-actions {
@@ -285,8 +301,8 @@ body {
   .menu-toggle {
     display: inline-grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: 1px solid var(--stone);
     border-radius: 2px;
@@ -334,7 +350,7 @@ body {
 
 @media (max-width: 767px) {
   :root {
-    --header-height: 68px;
+    --header-height: 56px;
   }
   .site-nav {
     gap: 12px;
@@ -342,8 +358,9 @@ body {
   .site-nav-actions {
     gap: 14px;
   }
-  .site-logo img {
-    height: clamp(24px, 7.7vw, 34px);
+  .site-logo img,
+  .site-header .site-logo img {
+    height: clamp(24px, 7.7vw, 30px);
   }
   .brand-hero {
     grid-template-rows: auto 1fr auto;
